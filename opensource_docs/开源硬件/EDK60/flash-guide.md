@@ -1,5 +1,5 @@
 ---
-title: "生命体征检测实施指南"
+title: "生命体征检测实施指南（EDV151）"
 sidebar_position: 3
 description: "零基础也能用：不用装任何软件，插上 USB 点几下，把 EDV151 生命体征固件烧进 EDK60 开发板，并看到心率与呼吸率"
 ---
