@@ -17,11 +17,7 @@ Choose a task, then check the hardware model. The EDK60 needs different firmware
 
 ## Check the update bridge and module firmware file
 
-[EDK60 module update tool](./module-ota.mdx): Choose a serial port to identify the installed EDK60 update bridge with HELLO. Without a board, you can still select EDV11P, EDV163 or EDV151 and view the size and SHA-256 digest of a local OTA file. The digest does not confirm compatibility. The tool does not write firmware to the board or module.
-
-## Rehearse a module update offline
-
-[EDK60 module update rehearsal](./module-ota-rehearsal.mdx) · [Standalone offline version (in Chinese)](pathname:///edk60/module-ota/rehearsal-family.html): Use a synthetic sample to check the module model and see what happens after a successful transfer, a disconnect or a failed checksum. This offline simulation does not connect to hardware, provide installable bridge firmware or update any firmware on the board or radar module.
+[EDK60 module OTA file check](./module-ota.mdx): Select EDV11P, EDV163 or EDV151 to check a file’s size and SHA-256 on your computer. No board is needed. If the dedicated update bridge is already installed, you can also identify it over a serial port. Neither check writes firmware.
 
 ## Monitor a serial port
 

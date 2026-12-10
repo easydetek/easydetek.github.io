@@ -1,20 +1,23 @@
 ---
-title: EDK60 module update tool (bridge and file checks)
+title: EDK60 module OTA file check
 sidebar_position: 0.55
 slug: /module-ota
-description: Identify an installed EDK60 bridge with HELLO and inspect a local module file’s size and SHA-256 without flashing a device.
+description: Check a local module firmware file’s size and SHA-256 offline, or identify an installed EDK60 update bridge. Neither check writes firmware.
 ---
 
 import ModuleOta from '@site/src/components/ModuleOta';
 
-# EDK60 module update tool
+No board or serial port is needed for a file check. Go straight to **2. Inspect a local module file** below. Select your module and local OTA file to see its size and SHA-256 digest. Even if the digest matches your file provider’s value, check the intended model separately.
 
-If your EDK60 already runs the dedicated update bridge, use desktop Chrome or Edge to check its protocol identity. Connect the board’s native USB port, close other serial terminals, then choose the port below. The page sends one HELLO frame to the board. It sends no commands to the radar module.
+**This tool is read-only.** It does not provide a bridge image or install, erase or write firmware on the board or radar module.
 
-:::caution[Writing is disabled]
-This page does not provide a verified bridge image. It does not install bridge firmware or erase or flash the board or radar module.
-:::
+<details>
+<summary>Optional: prepare a serial port to identify an installed bridge</summary>
+
+1. Check that the EDK60 already runs the dedicated update bridge, then connect your computer to the board’s native USB port.
+2. Close any terminal using that serial port and open this page in desktop Chrome or Edge.
+3. Choose the board’s serial port in the tool. The page sends one `HELLO` frame to identify the bridge protocol. It sends no commands to the radar module.
+
+</details>
 
 <ModuleOta lang="en" />
-
-You can inspect a local file without connecting a board. To practice transfers, cancellation and module verification, use the [offline rehearsal](./module-ota-rehearsal.mdx).
