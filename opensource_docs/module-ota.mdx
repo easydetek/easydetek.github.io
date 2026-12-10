@@ -1,0 +1,20 @@
+---
+title: EDK60 模组升级工具（桥身份与文件核对）
+sidebar_position: 0.55
+slug: /module-ota
+description: 通过 HELLO 核对已安装的 EDK60 升级桥，查看本地模组文件的大小与 SHA-256，不写入设备。
+---
+
+import ModuleOta from '@site/src/components/ModuleOta';
+
+# EDK60 模组升级工具
+
+如果 EDK60 上已经安装专用升级桥，可以用桌面 Chrome 或 Edge 核对桥的协议身份。连接开发板的原生 USB 接口，关闭占用串口的终端，再点击下方按钮。页面只发送一帧 HELLO，不向雷达模组发指令。
+
+:::caution[不开放写入]
+本页不提供已验证的升级桥安装镜像，不安装桥固件，也不擦写开发板或雷达模组。
+:::
+
+<ModuleOta lang="zh" />
+
+不接设备也可以核对本地文件。若要练习传输、取消和模组校验，请打开[离线演练](./module-ota-rehearsal.mdx)。

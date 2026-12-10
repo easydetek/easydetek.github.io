@@ -15,6 +15,10 @@ description: 按任务查找固件烧录、串口监视、雷达演示和设备�
 | EDK60 在线烧录 | 易探 | EDK60 + EDV151 或 EDV11P 侧装版。用桌面 Chrome 或 Edge 写入配套示例；更新的是开发板，不是雷达模组。 | [EDV151 烧录](pathname:///edk60/flash.html) · [EDV11P 烧录](pathname:///edk60/edv11p/flash.html) |
 | esptool | 第三方（乐鑫） | ESP32 系列开发板。可通过命令行或网页烧录；镜像和写入地址以所用板卡的说明为准。 | [命令行文档（ESP32）](https://docs.espressif.com/projects/esptool/en/latest/esp32/) · [网页烧录工具](https://espressif.github.io/esptool-js/) |
 
+## 核对升级桥与模组固件文件
+
+[EDK60 模组升级工具](./module-ota.mdx)：手动选择串口，通过 HELLO 核对已安装的专用升级桥。不接板也能选择 EDV11P、EDV163 或 EDV151，查看本地 OTA 文件的大小和 SHA-256 摘要。摘要不能证明文件与模组匹配。工具不会向开发板或模组写入固件。
+
 ## 离线演练模组升级
 
 [EDK60 模组升级流程演练](./module-ota-rehearsal.mdx)（[独立离线版](pathname:///edk60/module-ota/rehearsal-family.html)）：用合成样本练习核对模组型号，观察模拟传输成功、断连或校验失败的结果。这是离线模拟，不连接设备，不提供可安装的桥固件，也不会更新开发板或雷达模组的任何固件。

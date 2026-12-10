@@ -1,0 +1,2 @@
+# 候选清单按源文件原始字节计算 SHA-256；避免在 Windows 检出时替换行尾。
+* text=auto eol=lf

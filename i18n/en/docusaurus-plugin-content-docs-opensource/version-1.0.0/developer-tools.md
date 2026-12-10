@@ -15,6 +15,10 @@ Choose a task, then check the hardware model. The EDK60 needs different firmware
 | EDK60 web flasher | EasyDetek | EDK60 with EDV151 or side-mounted EDV11P. Use desktop Chrome or Edge to flash the board. This does not update the radar module. | [EDV151 flasher](pathname:///edk60/flash.html) · [EDV11P flasher](pathname:///edk60/edv11p/flash.html) |
 | esptool | Third party (Espressif) | ESP32 family boards. Flash from a terminal or a browser. Check the board documentation for the image and write address. | [CLI documentation (ESP32)](https://docs.espressif.com/projects/esptool/en/latest/esp32/) · [Web flasher](https://espressif.github.io/esptool-js/) |
 
+## Check the update bridge and module firmware file
+
+[EDK60 module update tool](./module-ota.mdx): Choose a serial port to identify the installed EDK60 update bridge with HELLO. Without a board, you can still select EDV11P, EDV163 or EDV151 and view the size and SHA-256 digest of a local OTA file. The digest does not confirm compatibility. The tool does not write firmware to the board or module.
+
 ## Rehearse a module update offline
 
 [EDK60 module update rehearsal](./module-ota-rehearsal.mdx) · [Standalone offline version (in Chinese)](pathname:///edk60/module-ota/rehearsal-family.html): Use a synthetic sample to check the module model and see what happens after a successful transfer, a disconnect or a failed checksum. This offline simulation does not connect to hardware, provide installable bridge firmware or update any firmware on the board or radar module.
