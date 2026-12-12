@@ -2,28 +2,26 @@
 title: 60G module OTA
 sidebar_position: 0.55
 slug: /module-ota
-description: "Update 60G radar module firmware through the dedicated bridge on an EDK60 board — identify the bridge and check a local OTA file. Writing opens after per-model adaptation is verified."
+description: "Update 60G radar module firmware through the EDK60 bridge. EDV151 is wired up; EDV11P and EDV163 only get local file checks."
 ---
 
 import ModuleOta from '@site/src/components/ModuleOta';
 
 [← Developer tools](./developer-tools.md)
 
-This tool updates firmware on 60G radar modules (EDV11P, EDV163, EDV151) over the dedicated serial bridge on an EDK60 board. This version identifies the bridge protocol and checks a local OTA file’s size and digest.
+This tool updates firmware on 60G radar modules through the dedicated bridge on an EDK60 board. EDV151 is wired up: text commands, 64 bytes per packet, 116 KB limit. EDV11P and EDV163 have no write path yet and only offer a local file check.
 
-:::caution[Writing is not open yet]
-Per-model erase and verify protocols, vendor packages and bench records are not complete, so the tool does not install, erase or write firmware on the board or the module. A matching digest does not prove the file suits the module.
+:::caution[Keep the full log on the first real run]
+The flow follows section 4.7 of the EDV151-N-H01 serial protocol: `ota_start` → `ota_info` → `ota_data` → `ota_end`. The CRLF line ending and the IEEE CRC32 variant are inferred from the protocol and not yet verified on a bench. The result is the version after the module restarts, which this tool does not read.
 :::
 
 <details>
-<summary>Optional: prepare a serial port to identify the installed bridge</summary>
+<summary>Before you start: board and serial port</summary>
 
-1. Check that the EDK60 already runs the dedicated update bridge, then connect your computer to the board’s native USB port.
-2. Close any terminal using that serial port and open this page in desktop Chrome or Edge.
-3. Choose the board’s serial port in the tool. The page sends one `HELLO` frame to identify the bridge protocol. It sends no commands to the radar module.
+1. Check that the EDK60 already runs the dedicated update bridge (HELLO should return `EDK60-OTA/1.0.0`) and that an EDV151 module sits on H3.
+2. Connect the native USB port and close any other tool using that serial port.
+3. Open this page in desktop Chrome or Edge. Port access is requested only when you click.
 
 </details>
-
-To check a file without hardware, pick the module and a local OTA file. The file is not uploaded.
 
 <ModuleOta lang="en" />
