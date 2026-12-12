@@ -2,7 +2,7 @@
 title: 60G 模组 OTA
 sidebar_position: 0.55
 slug: /module-ota
-description: 通过 EDK60 升级桥给 60G 雷达模组升级固件。已接入 EDV151 与 EDV11P；EDV163 只做本地文件核对。
+description: 通过 EDK60 升级桥给 60G 雷达模组升级固件。已接入 EDV151 与 EDV11P；EDV163 仅支持版本读取。
 ---
 
 import ModuleOta from '@site/src/components/ModuleOta';
@@ -14,7 +14,7 @@ import ModuleOta from '@site/src/components/ModuleOta';
 - **EDV151**：文本指令推包，每包 64 字节，上限 116 KB；收到 `ota_end` 后模组自校验并重启。
 - **EDV11P**：十六进制帧，先协商 MTU，再由模组按偏移拉包；模组用 0x84 上报结果。
 
-EDV163 还没有写入流程，只提供本地文件核对。
+EDV163 只有版本读取：它的协议 V1.3 里没有 OTA 命令，无法通过串口升级；烧录或送修后可用它确认设备 ID 与固件版本。
 
 :::caution[首次实测请留完整通信记录]
 两个流程都按各自协议文档实现，但有几处只能按文字推断：EDV151 的命令结尾（CRLF）与 CRC32 变体（IEEE）；EDV11P 的 0x83 拉包方向按指令表“由从机向主机发起”实现，而该文档的示例表写成主机发送，两者矛盾。这些都没有台架验证。另外工具不读模组版本号，升级结果需另行回读确认。
@@ -30,3 +30,5 @@ EDV163 还没有写入流程，只提供本地文件核对。
 </details>
 
 <ModuleOta lang="zh" />
+
+

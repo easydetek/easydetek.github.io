@@ -108,7 +108,9 @@ export class Link {
   }
 
   async request(op, type, value = [], expectType = type) {
-    const id = this.msgId = (this.msgId % 0xffff) + 1;
+    // 首个请求用 msg id 1；协议要求 0~0xFFF0 循环。
+    const id = this.msgId;
+    this.msgId = (this.msgId + 1) & 0xffff;
     const wait = this.next(f => f.type === expectType && (f.op === OP.REPORT || f.op === OP.STATUS));
     await this.bridge.write(frame({msgId: id, op, type, value}));
     return wait;
