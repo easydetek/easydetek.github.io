@@ -1,25 +1,29 @@
 ---
-title: 60G module OTA file
+title: 60G module OTA
 sidebar_position: 0.55
 slug: /module-ota
-description: Check a local 60G module firmware file’s size and SHA-256 offline, or identify an installed EDK60 update bridge. Neither check writes firmware.
+description: "Update 60G radar module firmware through the dedicated bridge on an EDK60 board — identify the bridge and check a local OTA file. Writing opens after per-model adaptation is verified."
 ---
 
 import ModuleOta from '@site/src/components/ModuleOta';
 
 [← Developer tools](./developer-tools.md)
 
-No board or serial port is needed to check a 60G module file. Go straight to **2. Inspect a local module file** below. Select your module and local OTA file to see its size and SHA-256 digest. Even if the digest matches your file provider’s value, check the intended model separately.
+This tool updates firmware on 60G radar modules (EDV11P, EDV163, EDV151) over the dedicated serial bridge on an EDK60 board. This version identifies the bridge protocol and checks a local OTA file’s size and digest.
 
-**This tool is read-only.** It does not provide a bridge image or install, erase or write firmware on the board or radar module.
+:::caution[Writing is not open yet]
+Per-model erase and verify protocols, vendor packages and bench records are not complete, so the tool does not install, erase or write firmware on the board or the module. A matching digest does not prove the file suits the module.
+:::
 
 <details>
-<summary>Optional: prepare a serial port to identify an installed bridge</summary>
+<summary>Optional: prepare a serial port to identify the installed bridge</summary>
 
 1. Check that the EDK60 already runs the dedicated update bridge, then connect your computer to the board’s native USB port.
 2. Close any terminal using that serial port and open this page in desktop Chrome or Edge.
 3. Choose the board’s serial port in the tool. The page sends one `HELLO` frame to identify the bridge protocol. It sends no commands to the radar module.
 
 </details>
+
+To check a file without hardware, pick the module and a local OTA file. The file is not uploaded.
 
 <ModuleOta lang="en" />
