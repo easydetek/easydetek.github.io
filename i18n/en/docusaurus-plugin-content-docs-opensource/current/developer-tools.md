@@ -15,9 +15,11 @@ Choose a task, then check the hardware model. The EDK60 needs different firmware
 | EDK60 web flasher | EasyDetek | EDK60 with EDV151 or side-mounted EDV11P. Use desktop Chrome or Edge to flash the board. This does not update the radar module. | [EDV151 flasher](pathname:///edk60/flash.html) · [EDV11P flasher](pathname:///edk60/edv11p/flash.html) |
 | esptool | Third party (Espressif) | ESP32 family boards. Flash from a terminal or a browser. Check the board documentation for the image and write address. | [CLI documentation (ESP32)](https://docs.espressif.com/projects/esptool/en/latest/esp32/) · [Web flasher](https://espressif.github.io/esptool-js/) |
 
-## 60G module OTA
+## Update 60G module firmware
 
-[60G module OTA](./module-ota.mdx): Updates firmware on EDV151 and EDV11P modules through the dedicated bridge on an EDK60 board. EDV163 supports a device ID and firmware version read.
+| Tool | Source | Models and use | Open |
+| --- | --- | --- | --- |
+| 60G module OTA | EasyDetek | EDV151 and EDV11P can be written; EDV163 reads the device ID and firmware version. The module connects through the dedicated bridge on an EDK60 board. | [Open tool](./module-ota.mdx) |
 
 ## Monitor a serial port
 
@@ -42,4 +44,6 @@ See [EDK60 attachments](https://docs.easydetek.com/opensource/开源硬件/EDK60
 | Modbus RTU host test script | EasyDetek | EDV21C-4 (RS-485). Section 10 of the protocol guide documents how to list ports, inspect example frames and read registers with `modbus_rtu_host.py`. | [Script usage (Chinese)](https://docs.easydetek.com/sensors/60GHz康养/edv21c/rs485-modbus/modbus-protocol/) |
 | QModMaster | Third party | A general-purpose master for Modbus RTU devices. Check the station ID, serial settings and register map first. The EDV21C-4 pairing has not been verified. | [Project page](https://sourceforge.net/projects/qmodmaster/) |
 | Eclipse Mosquitto | Third party (Eclipse) | EDV28A and other MQTT devices. The EDV28A integration guide includes a configuration example for a self-hosted broker. | [Project page](https://mosquitto.org/) · [EDV28A guide (Chinese)](https://docs.easydetek.com/sensors/60GHz康养/edv28a/mqtt/) |
+
+
 
