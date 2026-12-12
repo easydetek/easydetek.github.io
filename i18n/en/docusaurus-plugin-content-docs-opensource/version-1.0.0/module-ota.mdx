@@ -2,23 +2,28 @@
 title: 60G module OTA
 sidebar_position: 0.55
 slug: /module-ota
-description: "Update 60G radar module firmware through the EDK60 bridge. EDV151 is wired up; EDV11P and EDV163 only get local file checks."
+description: "Update 60G radar module firmware through the EDK60 bridge. EDV151 and EDV11P are wired up; EDV163 only gets a local file check."
 ---
 
 import ModuleOta from '@site/src/components/ModuleOta';
 
 [← Developer tools](./developer-tools.md)
 
-This tool updates firmware on 60G radar modules through the dedicated bridge on an EDK60 board. EDV151 is wired up: text commands, 64 bytes per packet, 116 KB limit. EDV11P and EDV163 have no write path yet and only offer a local file check.
+This tool updates firmware on 60G radar modules through the dedicated bridge on an EDK60 board. Two modules are wired up:
+
+- **EDV151**: text commands, 64 bytes per packet, 116 KB limit; the module verifies and restarts after `ota_end`.
+- **EDV11P**: hex frames; negotiate MTU first, then the module pulls data by offset and reports a 0x84 result.
+
+EDV163 has no write path yet and only offers a local file check.
 
 :::caution[Keep the full log on the first real run]
-The flow follows section 4.7 of the EDV151-N-H01 serial protocol: `ota_start` → `ota_info` → `ota_data` → `ota_end`. The CRLF line ending and the IEEE CRC32 variant are inferred from the protocol and not yet verified on a bench. The result is the version after the module restarts, which this tool does not read.
+Both flows follow their protocol documents, but a few details are inferred from prose: the EDV151 line ending (CRLF) and CRC32 variant (IEEE); and the EDV11P 0x83 pull direction, which follows the command table ("initiated by the module") while the same document's example table shows the host sending it. None of this is verified on a bench. The tool does not read the module version, so confirm the result separately.
 :::
 
 <details>
 <summary>Before you start: board and serial port</summary>
 
-1. Check that the EDK60 already runs the dedicated update bridge (HELLO should return `EDK60-OTA/1.0.0`) and that an EDV151 module sits on H3.
+1. Check that the EDK60 already runs the dedicated update bridge (HELLO should return `EDK60-OTA/1.0.0`) and that the target module sits on H3.
 2. Connect the native USB port and close any other tool using that serial port.
 3. Open this page in desktop Chrome or Edge. Port access is requested only when you click.
 

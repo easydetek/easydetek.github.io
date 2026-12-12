@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {availability, identifyBridge, IDENTITY} from './hello.mjs';
-import Edv151Ota from './Edv151Ota';
+import Edv151Ota from './OtaPanel';
 import './module-ota.css';
 
 const words = {
@@ -20,7 +20,7 @@ const words = {
     unavailable: '串口未能打开。请检查浏览器权限，并关闭占用串口的其他工具。',
     closeFailed: '关闭串口时发生错误。请拔下设备后重新连接。',
     files: '其他模组：核对本地文件（不写入）', module: '目标模组', prompt: '请选择模组', file: '本地 OTA 文件',
-    hint: '文件不上传、不发送到设备。EDV163 与 EDV11P 尚未接入写入流程，这里只做文件核对。',
+    hint: '文件不上传、不发送到设备。EDV163 还没有写入流程，这里只做文件核对。',
     none: '未选择文件。', hashing: '正在本机计算 SHA-256…', tooBig: '超过本工具 32 MiB 摘要上限，未读取。', empty: '文件为空，请重新选择。',
     hashError: '无法计算摘要。请在 HTTPS 或 localhost 中重选可读取的文件。', size: '字节',
     result: '以下是文件摘要，不是固件匹配或升级成功的证明。',
@@ -41,7 +41,7 @@ const words = {
     unavailable: 'Cannot open the port. Check browser permissions and close any other tool using it.',
     closeFailed: 'Could not close the port cleanly. Unplug the device before reconnecting.',
     files: 'Other modules: check a local file (no writing)', module: 'Target module', prompt: 'Select a module', file: 'Local OTA file',
-    hint: 'The file is not uploaded or sent to the device. EDV163 and EDV11P have no write path yet, so this only checks the file.',
+    hint: 'The file is not uploaded or sent to the device. EDV163 has no write path yet, so this only checks the file.',
     none: 'No file selected.', hashing: 'Calculating SHA-256 locally…', tooBig: 'Exceeds the 32 MiB hashing limit. File not read.', empty: 'File is empty. Choose another file.',
     hashError: 'Cannot calculate the digest. Use HTTPS or localhost and choose a readable file.', size: 'bytes',
     result: 'This digest does not prove firmware compatibility or a successful update.',
