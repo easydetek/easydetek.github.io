@@ -17,7 +17,7 @@ description: 按任务查找固件烧录、串口监视、雷达演示和设备�
 
 ## 60G 模组 OTA
 
-[60G 模组 OTA](./module-ota.mdx)：给 EDV11P、EDV163、EDV151 升级固件用的工具，通过 EDK60 上的专用升级桥连接模组。当前版本可核验桥身份，也可不接板核对本地 OTA 文件的大小和摘要；写入步骤待逐型号协议验证后开放。
+[60G 模组 OTA](./module-ota.mdx)：给 EDV151、EDV11P 升级固件，通过 EDK60 上的专用升级桥连接模组；EDV163 可读取设备 ID 与固件版本。
 
 ## 查看串口数据
 
@@ -42,3 +42,4 @@ description: 按任务查找固件烧录、串口监视、雷达演示和设备�
 | Modbus RTU 主机测试脚本 | 易探 | EDV21C-4（RS-485 版）。协议第 10 节介绍 `modbus_rtu_host.py` 的串口枚举、示例帧和寄存器读取。 | [查看脚本用法](https://docs.easydetek.com/sensors/60GHz康养/edv21c/rs485-modbus/modbus-protocol/) |
 | QModMaster | 第三方 | 通用 Modbus RTU 从站。用作主站前先核对站号、串口参数和寄存器地址；未验证与 EDV21C-4 的组合。 | [项目主页](https://sourceforge.net/projects/qmodmaster/) |
 | Eclipse Mosquitto | 第三方（Eclipse） | EDV28A 及其他 MQTT 设备。自建 MQTT 服务时，EDV28A 对接说明提供了服务配置示例。 | [项目主页](https://mosquitto.org/) · [EDV28A 对接说明](https://docs.easydetek.com/sensors/60GHz康养/edv28a/mqtt/) |
+

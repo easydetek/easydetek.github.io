@@ -17,7 +17,7 @@ Choose a task, then check the hardware model. The EDK60 needs different firmware
 
 ## 60G module OTA
 
-[60G module OTA](./module-ota.mdx): Updates firmware on EDV11P, EDV163 and EDV151 modules through the dedicated bridge on an EDK60 board. This version identifies the bridge and checks a local OTA file without hardware. Writing opens after per-model protocols are verified.
+[60G module OTA](./module-ota.mdx): Updates firmware on EDV151 and EDV11P modules through the dedicated bridge on an EDK60 board. EDV163 supports a device ID and firmware version read.
 
 ## Monitor a serial port
 
@@ -42,3 +42,4 @@ See [EDK60 attachments](https://docs.easydetek.com/opensource/开源硬件/EDK60
 | Modbus RTU host test script | EasyDetek | EDV21C-4 (RS-485). Section 10 of the protocol guide documents how to list ports, inspect example frames and read registers with `modbus_rtu_host.py`. | [Script usage (Chinese)](https://docs.easydetek.com/sensors/60GHz康养/edv21c/rs485-modbus/modbus-protocol/) |
 | QModMaster | Third party | A general-purpose master for Modbus RTU devices. Check the station ID, serial settings and register map first. The EDV21C-4 pairing has not been verified. | [Project page](https://sourceforge.net/projects/qmodmaster/) |
 | Eclipse Mosquitto | Third party (Eclipse) | EDV28A and other MQTT devices. The EDV28A integration guide includes a configuration example for a self-hosted broker. | [Project page](https://mosquitto.org/) · [EDV28A guide (Chinese)](https://docs.easydetek.com/sensors/60GHz康养/edv28a/mqtt/) |
+

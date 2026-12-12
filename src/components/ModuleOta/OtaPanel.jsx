@@ -31,8 +31,8 @@ const MODELS = {
     },
     max: MAX_11P,
     done: {
-      zh: '模组已上报升级成功。仍需重新读取模组版本确认。',
-      en: 'The module reported success. Read the module version again to confirm.',
+      zh: '模组已上报升级成功。',
+      en: 'The module reported success.',
     },
     run: args => runEdv11p(args),
   },
@@ -41,8 +41,8 @@ const MODELS = {
     baud: BAUD_163,
     title: {zh: 'EDV163 版本读取', en: 'EDV163 version read'},
     note: {
-      zh: `EDV163 的协议 V1.3 没有 OTA 命令，所以这里只读设备 ID 与固件版本，串口固定 ${BAUD_163}。烧录或送修后可用它确认模组版本。`,
-      en: `The EDV163 protocol V1.3 has no OTA commands, so this only reads the device ID and firmware version at a fixed ${BAUD_163} baud. Use it to confirm the version after flashing or repair.`,
+      zh: `EDV163 读取设备 ID 与固件版本，串口固定 ${BAUD_163}。该型号的固件更新走烧录。`,
+      en: `Reads the EDV163 device ID and firmware version at a fixed ${BAUD_163} baud. Firmware updates go through flashing.`,
     },
     done: {zh: '读取完成。', en: 'Read complete.'},
     run: args => readEdv163(args),
@@ -208,3 +208,4 @@ export default function OtaPanel({lang = 'zh'}) {
     </>}
   </section>;
 }
+

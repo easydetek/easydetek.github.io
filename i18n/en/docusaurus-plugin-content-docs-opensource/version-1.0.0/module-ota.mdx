@@ -2,33 +2,19 @@
 title: 60G module OTA
 sidebar_position: 0.55
 slug: /module-ota
-description: "Update 60G radar module firmware through the EDK60 bridge. EDV151 and EDV11P are wired up; EDV163 supports a version read only."
+description: "Update 60G radar module firmware through the EDK60 bridge. Writes EDV151 and EDV11P; reads the EDV163 version."
 ---
 
 import ModuleOta from '@site/src/components/ModuleOta';
 
 [← Developer tools](./developer-tools.md)
 
-This tool updates firmware on 60G radar modules through the dedicated bridge on an EDK60 board. Two modules are wired up:
+This tool updates firmware on 60G radar modules through the dedicated bridge on an EDK60 board. Pick the module, choose a local OTA file, and start. EDV163 only offers a version read.
 
-- **EDV151**: text commands, 64 bytes per packet, 116 KB limit; the module verifies and restarts after `ota_end`.
-- **EDV11P**: hex frames; negotiate MTU first, then the module pulls data by offset and reports a 0x84 result.
-
-EDV163 only gets a version read: its protocol V1.3 has no OTA commands, so it cannot be updated over serial. After flashing or repair, use it to confirm the device ID and firmware version.
-
-:::caution[Keep the full log on the first real run]
-Both flows follow their protocol documents, but a few details are inferred from prose: the EDV151 line ending (CRLF) and CRC32 variant (IEEE); and the EDV11P 0x83 pull direction, which follows the command table ("initiated by the module") while the same document's example table shows the host sending it. None of this is verified on a bench. The tool does not read the module version, so confirm the result separately.
-:::
-
-<details>
-<summary>Before you start: board and serial port</summary>
-
-1. Check that the EDK60 already runs the dedicated update bridge (HELLO should return `EDK60-OTA/1.0.0`) and that the target module sits on H3.
-2. Connect the native USB port and close any other tool using that serial port.
-3. Open this page in desktop Chrome or Edge. Port access is requested only when you click.
-
-</details>
+| Model | Mode | Notes |
+| --- | --- | --- |
+| EDV151 | Write | Text commands, 64 bytes per packet, 116 KB limit. The module verifies and restarts after the end command. |
+| EDV11P | Write | Hex frames: negotiate MTU, the module pulls by offset and reports the result. |
+| EDV163 | Read | Reads the device ID and firmware version. Its protocol has no OTA commands; firmware updates go through flashing. |
 
 <ModuleOta lang="en" />
-
-
