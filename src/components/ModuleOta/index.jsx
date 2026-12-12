@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {availability, identifyBridge, IDENTITY} from './hello.mjs';
-import Edv151Ota from './OtaPanel';
+import OtaPanel from './OtaPanel';
 import './module-ota.css';
 
 const words = {
@@ -19,11 +19,6 @@ const words = {
     dropped: '设备断开或串口读写中断。需要重新核验桥身份。',
     unavailable: '串口未能打开。请检查浏览器权限，并关闭占用串口的其他工具。',
     closeFailed: '关闭串口时发生错误。请拔下设备后重新连接。',
-    files: '其他模组：核对本地文件（不写入）', module: '目标模组', prompt: '请选择模组', file: '本地 OTA 文件',
-    hint: '用于核对文件大小与摘要。文件不上传、不发送到设备。',
-    none: '未选择文件。', hashing: '正在本机计算 SHA-256…', tooBig: '超过本工具 32 MiB 摘要上限，未读取。', empty: '文件为空，请重新选择。',
-    hashError: '无法计算摘要。请在 HTTPS 或 localhost 中重选可读取的文件。', size: '字节',
-    result: '以下是文件摘要，不是固件匹配或升级成功的证明。',
   },
   en: {
     bridge: 'Check the installed bridge (optional)', choose: 'Choose a port and check HELLO', stop: 'Disconnect',
@@ -40,54 +35,8 @@ const words = {
     dropped: 'Device disconnected or serial I/O interrupted. Identify the bridge again.',
     unavailable: 'Cannot open the port. Check browser permissions and close any other tool using it.',
     closeFailed: 'Could not close the port cleanly. Unplug the device before reconnecting.',
-    files: 'Other modules: check a local file (no writing)', module: 'Target module', prompt: 'Select a module', file: 'Local OTA file',
-    hint: 'Checks the file size and digest. The file is not uploaded or sent to the device.',
-    none: 'No file selected.', hashing: 'Calculating SHA-256 locally…', tooBig: 'Exceeds the 32 MiB hashing limit. File not read.', empty: 'File is empty. Choose another file.',
-    hashError: 'Cannot calculate the digest. Use HTTPS or localhost and choose a readable file.', size: 'bytes',
-    result: 'This digest does not prove firmware compatibility or a successful update.',
   },
 };
-
-function FileCheck({t}) {
-  const [model, setModel] = useState('');
-  const [file, setFile] = useState({state: 'none'});
-  const revision = useRef(0);
-  useEffect(() => () => { revision.current++; }, []);
-  async function select(f) {
-    const token = ++revision.current;
-    if (!f) { setFile({state: 'none'}); return; }
-    const info = {name: f.name, size: f.size};
-    const state = f.size === 0 ? 'empty' : f.size > 32 * 1024 * 1024 ? 'tooBig' : 'hashing';
-    setFile({...info, state});
-    if (state !== 'hashing') return;
-    try {
-      const buf = await f.arrayBuffer();
-      if (token !== revision.current) return;
-      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
-      if (token === revision.current) setFile({...info, state: 'result', digest: Array.from(digest, b => b.toString(16).padStart(2, '0')).join('')});
-    } catch { if (token === revision.current) setFile({...info, state: 'hashError'}); }
-  }
-  return <section>
-    <h2>{t.files}</h2>
-    <p>{t.hint}</p>
-    <div className="mo-row">
-      <label className="mo-field">{t.module}
-        <select value={model} onChange={e => { setModel(e.target.value); select(null); }}>
-          <option value="">{t.prompt}</option>
-          {['EDV11P', 'EDV163', 'EDV151'].map(name => <option key={name}>{name}</option>)}
-        </select>
-      </label>
-      <label className="mo-field">{t.file}
-        <input key={model} type="file" disabled={!model} onChange={e => select(e.target.files[0])} />
-      </label>
-    </div>
-    <div className="mo-summary" role="status">
-      {file.name && <p>{file.name} · {file.size} {t.size}</p>}
-      {file.digest && <p>SHA-256: <code>{file.digest}</code></p>}
-      <p>{t[file.state]}</p>
-    </div>
-  </section>;
-}
 
 function BridgeCheck({t}) {
   const [capability, setCapability] = useState(null);
@@ -121,9 +70,7 @@ function BridgeCheck({t}) {
 export default function ModuleOta({lang = 'zh'}) {
   const t = words[lang];
   return <>
-    <Edv151Ota lang={lang} />
-    <FileCheck t={t} />
+    <OtaPanel lang={lang} />
     <BridgeCheck t={t} />
   </>;
 }
-
