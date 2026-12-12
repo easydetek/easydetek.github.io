@@ -15,9 +15,9 @@ description: 按任务查找固件烧录、串口监视、雷达演示和设备�
 | EDK60 在线烧录 | 易探 | EDK60 + EDV151 或 EDV11P 侧装版。用桌面 Chrome 或 Edge 写入配套示例；更新的是开发板，不是雷达模组。 | [EDV151 烧录](pathname:///edk60/flash.html) · [EDV11P 烧录](pathname:///edk60/edv11p/flash.html) |
 | esptool | 第三方（乐鑫） | ESP32 系列开发板。可通过命令行或网页烧录；镜像和写入地址以所用板卡的说明为准。 | [命令行文档（ESP32）](https://docs.espressif.com/projects/esptool/en/latest/esp32/) · [网页烧录工具](https://espressif.github.io/esptool-js/) |
 
-## 核对升级桥与模组固件文件
+## 核对 60G 模组 OTA 文件
 
-[EDK60 模组 OTA 文件核对](./module-ota.mdx)：选择 EDV11P、EDV163 或 EDV151，在本机查看文件大小和 SHA-256，无需连接开发板。若板上已安装专用升级桥，也可通过串口核对桥的身份。两项检查都不写入固件。
+[60G 模组 OTA 文件核对](./module-ota.mdx)：选择 EDV11P、EDV163 或 EDV151，在本机查看文件大小和 SHA-256，无需连接开发板。若板上已安装专用升级桥，也可通过串口核对桥的身份。两项检查都不写入固件。
 
 ## 查看串口数据
 

@@ -1,13 +1,15 @@
 ---
-title: EDK60 module OTA file check
+title: 60G module OTA file check
 sidebar_position: 0.55
 slug: /module-ota
-description: Check a local module firmware file’s size and SHA-256 offline, or identify an installed EDK60 update bridge. Neither check writes firmware.
+description: Check a local 60G module firmware file’s size and SHA-256 offline, or identify an installed EDK60 update bridge. Neither check writes firmware.
 ---
 
 import ModuleOta from '@site/src/components/ModuleOta';
 
-No board or serial port is needed for a file check. Go straight to **2. Inspect a local module file** below. Select your module and local OTA file to see its size and SHA-256 digest. Even if the digest matches your file provider’s value, check the intended model separately.
+[← Developer tools](./developer-tools.md)
+
+No board or serial port is needed to check a 60G module file. Go straight to **2. Inspect a local module file** below. Select your module and local OTA file to see its size and SHA-256 digest. Even if the digest matches your file provider’s value, check the intended model separately.
 
 **This tool is read-only.** It does not provide a bridge image or install, erase or write firmware on the board or radar module.
 

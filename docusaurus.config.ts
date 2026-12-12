@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import type {SidebarItem, SidebarItemsGenerator} from '@docusaurus/plugin-content-docs';
 
 // 此文件运行在 Node.js 中 —— 请勿使用浏览器端代码（BOM/DOM/JSX）
 
@@ -16,6 +17,18 @@ const SITE_URL = process.env.SITE_URL || `https://${ORGANIZATION_NAME}.github.io
 // 仓库地址（用于「编辑此页」、导航 GitHub 链接）
 const REPO_URL = `https://github.com/${ORGANIZATION_NAME}/${PROJECT_NAME}`;
 // ▲▲▲ 部署配置 ▲▲▲
+
+// 从自动生成的侧栏里隐藏指定文档：页面仍可访问，只是不占侧栏条目
+// （用于只在「开发工具」索引里列出的工具页）
+const hideFromSidebar =
+  (hidden: string[]): SidebarItemsGenerator =>
+  async ({defaultSidebarItemsGenerator, ...args}) => {
+    const strip = (items: SidebarItem[]): SidebarItem[] =>
+      items
+        .filter((item) => !(item.type === 'doc' && hidden.some((name) => item.id === name || item.id.endsWith(`/${name}`))))
+        .map((item) => (item.type === 'category' ? {...item, items: strip(item.items)} : item));
+    return strip(await defaultSidebarItemsGenerator(args));
+  };
 
 const config: Config = {
   title: 'EasyDetek',
@@ -134,6 +147,7 @@ const config: Config = {
         path: 'opensource_docs',
         routeBasePath: 'opensource',
         sidebarPath: './sidebars.opensource.ts',
+        sidebarItemsGenerator: hideFromSidebar(['module-ota']),
         editUrl: `${REPO_URL}/tree/main/opensource_docs/`,
         showLastUpdateTime: process.env.DISABLE_LAST_UPDATE !== '1',
 
