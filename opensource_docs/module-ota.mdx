@@ -2,19 +2,21 @@
 title: 60G 模组 OTA
 sidebar_position: 0.55
 slug: /module-ota
-description: 通过 EDK60 升级桥给 60G 雷达模组升级固件。支持 EDV151、EDV11P 写入，EDV163 读取版本。
+description: 通过 EDK60 升级桥给 60G 雷达模组升级固件。支持 EDV151、EDV11P、EDV163 写入，EDV163 也可读取版本。
 ---
 
 import ModuleOta from '@site/src/components/ModuleOta';
 
 [← 开发工具](./developer-tools.md)
 
-这个工具通过 EDK60 开发板上的专用升级桥给 60G 雷达模组升级固件。选择模组型号后，选本地 OTA 文件即可开始；EDV163 只提供版本读取。
+这个工具通过 EDK60 开发板上的专用升级桥给 60G 雷达模组升级固件。选择模组型号后，选本地 OTA 文件即可开始。
 
 | 型号 | 方式 | 说明 |
 | --- | --- | --- |
 | EDV151 | 写入 | 文本指令逐包下发，每包 64 字节，上限 116 KB；模组收到结束指令后校验并重启 |
 | EDV11P | 写入 | 十六进制帧，协商 MTU 后由模组按偏移拉包，模组上报结果 |
-| EDV163 | 读取 | 读取设备 ID 与固件版本；该型号协议不含 OTA 指令，固件更新走烧录 |
+| EDV163 | 写入 | 正和 BURN 协议：发 upgrade 进入烧录模式，同步后擦除 Flash、写入并读回校验；写完后给模组重新上电 |
+
+EDV163 还可以读取设备 ID 与固件版本，用于确认模组当前固件。
 
 <ModuleOta lang="zh" />

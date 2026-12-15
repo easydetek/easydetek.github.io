@@ -2,19 +2,21 @@
 title: 60G module OTA
 sidebar_position: 0.55
 slug: /module-ota
-description: "Update 60G radar module firmware through the EDK60 bridge. Writes EDV151 and EDV11P; reads the EDV163 version."
+description: "Update 60G radar module firmware through the EDK60 bridge. EDV151, EDV11P and EDV163 can be written; EDV163 also reads the version."
 ---
 
 import ModuleOta from '@site/src/components/ModuleOta';
 
 [← Developer tools](./developer-tools.md)
 
-This tool updates firmware on 60G radar modules through the dedicated bridge on an EDK60 board. Pick the module, choose a local OTA file, and start. EDV163 only offers a version read.
+This tool updates firmware on 60G radar modules through the dedicated bridge on an EDK60 board. Pick the module, choose a local OTA file, and start.
 
 | Model | Mode | Notes |
 | --- | --- | --- |
 | EDV151 | Write | Text commands, 64 bytes per packet, 116 KB limit. The module verifies and restarts after the end command. |
 | EDV11P | Write | Hex frames: negotiate MTU, the module pulls by offset and reports the result. |
-| EDV163 | Read | Reads the device ID and firmware version. Its protocol has no OTA commands; firmware updates go through flashing. |
+| EDV163 | Write | Possumic BURN protocol: send upgrade to enter burn mode, sync, erase flash, write and verify by read-back. Power-cycle the module afterwards. |
+
+EDV163 also reads the device ID and firmware version, so you can confirm the current firmware.
 
 <ModuleOta lang="en" />
