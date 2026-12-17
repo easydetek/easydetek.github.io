@@ -35,3 +35,9 @@
   background: #c62828;
   color: #fff;
 }
+
+.community {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}

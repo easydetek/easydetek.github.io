@@ -13,3 +13,13 @@
 .mo-log{background:var(--ifm-background-surface-color);border:1px solid var(--ifm-color-emphasis-300);border-radius:var(--ifm-global-radius);padding:.6rem .75rem;max-height:14rem;overflow:auto;font-size:.82rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 progress{width:100%;max-width:32rem}
 @media (max-width:640px){.mo-row{gap:.6rem}.mo-field{width:100%}}
+
+.mo-community {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+}

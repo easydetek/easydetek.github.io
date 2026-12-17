@@ -5,6 +5,9 @@ import {runOta as runEdv11p} from './edv11p.mjs';
 import {readIdentity as readEdv163, BAUD as BAUD_163} from './edv163.mjs';
 import {runBurn, syncBridge, ascii, UPGRADE_TEXT} from './rs6burn.mjs';
 
+const COMMUNITY_FAIL =
+  'https://community.easydetek.com/?utm_source=docs&utm_medium=tool-failure&utm_campaign=module-ota';
+
 const MAX_11P = 1024 * 1024;
 const MAX_BURN = 4 * 1024 * 1024;
 
@@ -100,6 +103,7 @@ export default function OtaPanel({lang = 'zh'}) {
   const [pct, setPct] = useState(0);
   const [readout, setReadout] = useState(null);
   const [log, setLog] = useState([]);
+  const [copied, setCopied] = useState(false);
   const [capability, setCapability] = useState(null);
   const session = useRef(null);
 
@@ -218,6 +222,13 @@ export default function OtaPanel({lang = 'zh'}) {
   }
 
   const running = ['connecting', 'settingBaud', 'running'].includes(status);
+  async function copyLog() {
+    try {
+      await navigator.clipboard.writeText(log.join('\n'));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch { setCopied(false); }
+  }
   const statusText = {
     idle: t.idle, connecting: t.connecting, settingBaud: t.settingBaud, running: t.running,
     done: cfg.done ? cfg.done[lang] : '', cancelled: t.cancelled, failed: t.failed,
@@ -274,5 +285,14 @@ export default function OtaPanel({lang = 'zh'}) {
       <p className="mo-log-title">{t.log}</p>
       <pre className="mo-log">{log.join('\n')}</pre>
     </>}
+    {status === 'failed' && log.length > 0 && <div className="mo-community" role="note">
+      <span>{lang === 'en' ? 'Update stopped?' : '升级中断了？'}</span>
+      <button type="button" className="button button--sm button--secondary" onClick={copyLog}>
+        {copied ? (lang === 'en' ? 'Copied' : '已复制') : (lang === 'en' ? 'Copy log' : '复制通信记录')}
+      </button>
+      <a href={COMMUNITY_FAIL} target="_blank" rel="noopener noreferrer">
+        {lang === 'en' ? 'Ask in the developer community' : '到开发者社区提问'}
+      </a>
+    </div>}
   </section>;
 }

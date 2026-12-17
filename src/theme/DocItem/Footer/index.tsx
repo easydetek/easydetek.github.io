@@ -4,10 +4,14 @@ import {ThemeClassNames} from '@docusaurus/theme-common';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import TagsListInline from '@theme/TagsListInline';
 import EditMetaRow from '@theme/EditMetaRow';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './styles.module.css';
 
 // 反馈邮件投递目标
 const FEEDBACK_EMAIL = 'support@easydetek.com';
+// 开发者社区入口（带 UTM，便于区分来源）
+const COMMUNITY_URL =
+  'https://community.easydetek.com/?utm_source=docs&utm_medium=doc-footer&utm_campaign=developer-community';
 
 /**
  * 构建「文档反馈」邮件链接（预填标题与正文，含页面路径便于定位）。
@@ -27,6 +31,8 @@ function buildFeedbackMailto(helpful: boolean, title: string, permalink: string)
 
 export default function DocItemFooter(): ReactNode {
   const {metadata} = useDoc();
+  const {i18n} = useDocusaurusContext();
+  const isEn = i18n.currentLocale === 'en';
   const {editUrl, lastUpdatedAt, lastUpdatedBy, tags, title, permalink} = metadata;
 
   const canDisplayTagsRow = tags.length > 0;
@@ -78,6 +84,12 @@ export default function DocItemFooter(): ReactNode {
           👎 需改进
         </a>
       </div>
+      <p className={styles.community}>
+        {isEn ? 'Still stuck? ' : '文档没解决？'}
+        <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
+          {isEn ? 'Ask in the developer community' : '到开发者社区提问'}
+        </a>
+      </p>
     </footer>
   );
 }

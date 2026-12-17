@@ -16,6 +16,10 @@ const PROJECT_NAME = 'easydetek.github.io';
 const SITE_URL = process.env.SITE_URL || `https://${ORGANIZATION_NAME}.github.io`;
 // 仓库地址（用于「编辑此页」、导航 GitHub 链接）
 const REPO_URL = `https://github.com/${ORGANIZATION_NAME}/${PROJECT_NAME}`;
+// 开发者社区；带 UTM 以便在社区侧区分来源
+const COMMUNITY_URL = 'https://community.easydetek.com/';
+const communityLink = (medium: string) =>
+  `${COMMUNITY_URL}?utm_source=docs&utm_medium=${medium}&utm_campaign=developer-community`;
 // ▲▲▲ 部署配置 ▲▲▲
 
 // 从自动生成的侧栏里隐藏指定文档：页面仍可访问，只是不占侧栏条目
@@ -279,6 +283,11 @@ const config: Config = {
           position: 'right',
         },
         {
+          href: communityLink('navbar'),
+          label: '社区',
+          position: 'right',
+        },
+        {
           href: REPO_URL,
           label: 'GitHub',
           position: 'right',
@@ -312,6 +321,10 @@ const config: Config = {
             {
               label: 'GitHub',
               href: REPO_URL,
+            },
+            {
+              label: '开发者社区',
+              href: communityLink('footer'),
             },
           ],
         },

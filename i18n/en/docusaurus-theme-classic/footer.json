@@ -35,6 +35,10 @@
     "message": "GitHub",
     "description": "The label of footer link with label=GitHub linking to https://github.com/easydetek/easydetek.github.io"
   },
+  "link.item.label.开发者社区": {
+    "message": "Community",
+    "description": "The label of footer link with label=开发者社区 linking to the developer community"
+  },
   "link.item.label.商务合作：sales@easydetek.com": {
     "message": "Business: sales@easydetek.com",
     "description": "The label of footer link with label=商务合作：sales@easydetek.com linking to mailto:sales@easydetek.com"
