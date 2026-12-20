@@ -283,7 +283,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          type: 'custom-communityDropdown',
+          type: 'dropdown',
           label: '社区',
           position: 'right',
           items: [
