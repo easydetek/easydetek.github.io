@@ -283,9 +283,13 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: communityLink('navbar'),
+          type: 'custom-communityDropdown',
           label: '社区',
           position: 'right',
+          items: [
+            {label: '社区论坛', href: communityLink('navbar')},
+            {label: '易探的 Bilibili', href: 'https://space.bilibili.com/3546607719025199'},
+          ],
         },
         {
           href: REPO_URL,
