@@ -1,0 +1,299 @@
+{
+  "note": "模组目录卡片缩略图的来源索引。官网与规格书图片仅做裁切、旋转、去底与尺寸归一化，未生成或替换产品外观。existing-doc-asset 是仓库中已随产品文档使用的对应型号照片。",
+  "output": {
+    "directory": "static/img/module-cards",
+    "format": "webp",
+    "width": 480,
+    "height": 320,
+    "background": "#ffffff"
+  },
+  "items": {
+    "EDC104C": {
+      "asset": "site-source/static/img/module-cards/edc104c.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/351.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260203/1770104207566694.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "fde6976b74898fb3e29a54336e39b2f33e7e48ba94ce1754532d667a349eca74"
+    },
+    "EDC114B": {
+      "asset": "site-source/static/img/module-cards/edc114b.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/qijian/309.html",
+      "imageUrl": "https://www.easydetek.com/static/upload/image/20240803/1722651284352116.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "afad90a07167e28e370da17d2c4dac4720f0a68fb3e2c63567faabd54c20d7a3"
+    },
+    "EDC116": {
+      "asset": "site-source/static/img/module-cards/edc116.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/qijian/311.html",
+      "imageUrl": "https://www.easydetek.com/static/upload/image/20240803/1722657139919113.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "0e78fc1bcababc9ea218ffc73a2a1b96c76515e2cb420f80311d133323ebc094"
+    },
+    "EDC132": {
+      "asset": "site-source/static/img/module-cards/edc132.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/ktgnxl/288.html",
+      "imageUrl": "https://www.easydetek.com/static/upload/image/20230425/1682415423555864.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "96af85560dd09ad8bdd49f4c19e5f5a4852afdd978e8dd131091d09d4730f822"
+    },
+    "EDC139": {
+      "asset": "site-source/static/img/module-cards/edc139.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/324.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260127/1769511498315446.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "ba035a0530935c2a50cd7a8ec926eb86b13c94d614c7434b9cc40ecf1fb13b4d"
+    },
+    "EDC15SA": {
+      "asset": "site-source/static/img/module-cards/edc15sa.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/362.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260203/1770104032554765.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "5b2f958976b9348895343633413b1b30111f5c96dc63a90cd87e97e13790dc0e"
+    },
+    "EDC188C": {
+      "asset": "site-source/static/img/module-cards/edc188c.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/jichu/351.html",
+      "imageUrl": "https://www.easydetek.com/static/upload/image/20250106/1736156911747102.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "baaafc2f53c3d74650bc803b115d86f718fa8584f9bb04bbd4b18590de09ff22"
+    },
+    "EDC189C": {
+      "asset": "site-source/static/img/module-cards/edc189c.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/jichu/362.html",
+      "imageUrl": "https://www.easydetek.com/static/upload/image/20250114/1736824271813203.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "edc08214dd3f4df4e76a737d971b98c95de3733f12bbe8e75a92004b4646b289"
+    },
+    "EDC18F": {
+      "asset": "site-source/static/img/module-cards/edc18f.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/369.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260203/1770103932647281.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "66083f387af29da6711617a33feb42732cc906507f543e7e3e9b29c31510d188"
+    },
+    "EDC18H": {
+      "asset": "site-source/static/img/module-cards/edc18h.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/jichu/317.html",
+      "imageUrl": "https://www.easydetek.com/static/upload/image/20240803/1722669817287858.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "2b95e19ca3b291f7edbb75805752b0d8e59738b8575c0f3f656a816c832fc835"
+    },
+    "EDC18J": {
+      "asset": "site-source/static/img/module-cards/edc18j.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/379.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260203/1770103805683514.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "a71604211877f539f52c25c1d8bc10179f6c041de7deae071ce5dc1552b0e8c4"
+    },
+    "EDC18P": {
+      "asset": "site-source/static/img/module-cards/edc18p.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/376.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260203/1770103838634752.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "948abb21f7525fcc218bd3e46b0d134fba6fce1c5216616f5419c078bf481125"
+    },
+    "EDC19A": {
+      "asset": "site-source/static/img/module-cards/edc19a.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/gkxl/211.html",
+      "imageUrl": "https://www.easydetek.com/static/upload/image/20250114/1736821037341725.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "8fd61a3475127279f75ffe74f2845e600d1614e106546a87dc8f80917b607948"
+    },
+    "EDQ10S": {
+      "asset": "site-source/static/img/module-cards/edq10s.webp",
+      "sourceType": "datasheet",
+      "document": "static/pdf/edq10s.pdf",
+      "page": 1,
+      "extraction": "embedded product photo (xref 269), rotated 90 degrees counter-clockwise to landscape",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "7d304d280419e65d4e2fa9abdf6f055c80c51580622eeebda665a0fff78f9fbf"
+    },
+    "EDQ12J": {
+      "asset": "site-source/static/img/module-cards/edq12j.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/356.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260203/1770104127399414.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "b22b18a76e14ea0eda3937621bb72b042618435406bd5de9dc60d8ace3db708d"
+    },
+    "EDQ155": {
+      "asset": "site-source/static/img/module-cards/edq155.webp",
+      "sourceType": "datasheet",
+      "document": "static/pdf/edq155.pdf",
+      "page": 1,
+      "extraction": "embedded product photo (xref 38), component side",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "7547f5a7216410880f2bf0d4bed1a03b5b3bc0afb5dc595fcc2f39a391896cd3"
+    },
+    "EDQ15K": {
+      "asset": "site-source/static/img/module-cards/edq15k.webp",
+      "sourceType": "existing-doc-asset",
+      "sourcePath": "modules_docs/24GHz/edq15k/assets/edq15k.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "a2de237b9ab7c72582c7881f61afabd97d90b7816d397961a5d9d934f2d872b5"
+    },
+    "EDQ15L": {
+      "asset": "site-source/static/img/module-cards/edq15l.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/368.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260203/1770103944214352.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "c10de3f1f43f6b0b233588f074e5baecbd4f97ffb03d3a68a7349811121a9bb2"
+    },
+    "EDQ15LG": {
+      "asset": "site-source/static/img/module-cards/edq15lg.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/329.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260127/1769480378754727.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "71477544d7070e923b804a06944a0b2735b8331bb05cd43ec88859055a04c3e8"
+    },
+    "EDQ15LK": {
+      "asset": "site-source/static/img/module-cards/edq15lk.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/328.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260127/1769511245500901.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "aa92d0c4c42bd3bfb6756dd1e3c1e3e2a71231400f5281397ba156e26966bb8a"
+    },
+    "EDQ15P": {
+      "asset": "site-source/static/img/module-cards/edq15p.webp",
+      "sourceType": "datasheet",
+      "document": "static/pdf/edq15p.pdf",
+      "page": 1,
+      "extraction": "embedded page raster (xref 5), cropped to the upper EDQ15P-Y-01 view; bottom view omitted",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "ddb2933528499deeda58b6b89b1c2e3938f7a66836480fe8247846cf978a5fe9"
+    },
+    "EDQ18F": {
+      "asset": "site-source/static/img/module-cards/edq18f.webp",
+      "sourceType": "existing-doc-asset",
+      "sourcePath": "modules_docs/24GHz/edq18f/assets/edq18f.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "265d0ceaf936d2ec83bfd03a4d14af712d2cf8f52f55ea8f6c292630587b82b5"
+    },
+    "EDQ18KA": {
+      "asset": "site-source/static/img/module-cards/edq18ka.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/382.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260203/1770103763212422.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "a6ec3fea6e85be549f38216663c8da4496c79ade333c8f796cf986a385cb654f"
+    },
+    "EDV151": {
+      "asset": "site-source/static/img/module-cards/edv151.webp",
+      "sourceType": "official-website",
+      "productPage": "https://www.easydetek.com/en/pro/426.html",
+      "imageUrl": "https://www.easydetek.com/en/static/upload/image/20260213/1770962600193560.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "a8e9dd46291ab460595a348e4e5fbda5730dc3c0f7dd9dec3fca42b95143da88"
+    },
+    "EDV163": {
+      "asset": "site-source/static/img/module-cards/edv163.webp",
+      "sourceType": "existing-doc-asset",
+      "sourcePath": "modules_docs/60GHz/edv163/assets/edv163.png",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "45db2ff0947c0532971bba3a1d09e5900dfb9c3d1124709be5108e9ca25b44bd"
+    },
+    "EDX106": {
+      "asset": "site-source/static/img/module-cards/edx106.webp",
+      "sourceType": "datasheet",
+      "document": "static/pdf/edx106.pdf",
+      "page": 1,
+      "extraction": "embedded page raster (xref 8), cropped to the product photo; pale neutral backdrop cleaned to white",
+      "dimensions": [
+        480,
+        320
+      ],
+      "sha256": "40e9a12403da01c7c077e0da453c37e4a6054b49d04032923190bb057a2911f5"
+    }
+  }
+}

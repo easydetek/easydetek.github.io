@@ -186,3 +186,25 @@
   }
 }
 
+/*
+ * 模组目录卡片改为左图右文后占满主内容区，型号说明不必挤成多行。
+ * 主题自带的 75% 上限在 @layer 内带 !important；这里也放进同名层，
+ * 用更高的选择器优先级覆盖，且只影响真正渲染了图文模组卡片的页面。
+ */
+@layer docusaurus.infima {
+  div[class*='generatedIndexPage']:has(.module-card) {
+    max-width: 100% !important;
+  }
+}
+
+/* 尚无对应产品照的型号沿用原生图标卡，但保持与同排图文卡片一致的高度。 */
+.module-card-fallback {
+  justify-content: center;
+  min-height: 154px;
+}
+
+@media (max-width: 1180px) {
+  .module-card-fallback {
+    min-height: 118px;
+  }
+}
