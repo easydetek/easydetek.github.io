@@ -19,6 +19,7 @@ EDK60 面向需要快速验证 EasyDetek 雷达方案的工程师与集成商：
   （GPIO / UART / ADC / Wi-Fi / BLE / 低功耗 / 雷达透传），一套工程用 menuconfig 单选编译，
   含板级支持包、引脚表与避坑清单；源码仓库
   [easydetek/ed_edk60_demos](https://github.com/easydetek/ed_edk60_demos)
+- **[EDK60 Arduino 快速入门（v0.1.0 开发版）](/opensource/开源软件/edk60-arduino)** —— Arduino 开发（开发版）：用 Arduino IDE 2 安装板级包与 EDK60 外设库，编译板载 LED、按键、ADC、I²C 与雷达电源示例。开发包需向 EasyDetek 官方获取；示例现象为代码设计目标，需实机核对。
 
 ## 应用案例
 
@@ -86,4 +87,3 @@ EDK60 面向需要快速验证 EasyDetek 雷达方案的工程师与集成商：
 - [原理图（SCH_EDK60_VA）](./attachments#原理图)：完整电路设计，PDF 格式
 
 更多硬件资料（用户手册、引脚映射表、示例工程等）将陆续发布在[附件与资料](./attachments)页。
-
