@@ -1,0 +1,35 @@
+---
+title: EDK60 引脚定义（Pinout）
+sidebar_label: 引脚定义（Pinout）
+sidebar_position: 2
+description: 查看 EDK60 引脚图，按孔位、GPIO 或 Arduino 常量查找 H1–H6 的 48 个孔位，了解雷达座、RESET 和 BOOT 的接线限制。
+---
+
+import {PinoutPoster, PinTable} from '@site/src/components/Edk60Pinout';
+
+适用于 EDK60_VA V1.0（ESP32-C6-MINI-1），Arduino 板包版本为 v0.1.0。
+
+<PinoutPoster />
+
+## 雷达座与按键
+
+:::warning[雷达模块只插内排 H3]
+插拔前断开 USB-C 和所有外部电源。H3 与外排 H4 的同号脚相连，但编号方向相反。不要把模块插到 H4。H3.2（P）接 GPIO1，不是电源。H3.3（V）接 `3.3V_RADAR`，H3.4（G）接 GND。
+:::
+
+- **RESET（SW1）**：按下可复位开发板。H5.3 的 `~RESET` 低电平有效，经 D4、R12 接到模组 EN，并非直连。
+- **BOOT（SW2）**：GPIO9 与 BOOT 键和 TX 指示灯共用。按下 BOOT 会将 GPIO9 接地，**严禁用推挽方式输出高电平**。需要拉低时用开漏输出，其余时间保持高阻。
+- **复位期间**：不要从外部强驱 GPIO4、GPIO5、GPIO8、GPIO9 或 GPIO15。
+
+## 接线与复用限制
+
+- **IOREF**：H5.2 经 R38 接 3.3 V，仅提供参考电压。不要用它给外设供电，也不要向它外灌电压。电源网络名称不代表允许的输入电压范围或供电能力。
+- **模拟输入与雷达串口**：H6 的 A0–A5 依次对应 GPIO0–GPIO5，与雷达座共用这六个 GPIO，串联电阻不同。不要从两处同时驱动同一信号。雷达串口用 GPIO4 接收、GPIO5 发送，此时不能用 A4、A5 采样。GPIO14 控制雷达电源，GPIO15 控制 L 灯。
+- **Wire 与 UART0**：Wire 默认用 GPIO6（SDA）和 GPIO7（SCL）。预留上拉电阻 R13、R14 未列入 BOM。UART0 用 GPIO16 发送、GPIO17 接收。
+- **原生 USB**：使用时，GPIO12（D−）和 GPIO13（D+）不能另作普通 I/O。
+
+## 48 孔功能表
+
+图中孔位按元件面正视排列。接线时看孔号和设计网络。H3 上的字母和 D0–D13 都是背面丝印，不是 Arduino 常量。**D8–D11 只接测试点，没有对应的 GPIO。** 代码中可用 GPIO 编号或表中的 Arduino 常量。板包未指定默认 SPI 引脚。
+
+<PinTable />

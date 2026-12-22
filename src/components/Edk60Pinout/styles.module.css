@@ -1,0 +1,141 @@
+.poster,
+.lookup {
+  --surface: #f2f2f7;
+  --action: var(--ifm-color-primary);
+  --on-action: #fff;
+  margin-bottom: var(--ifm-leading);
+}
+
+[data-theme='dark'] .poster,
+[data-theme='dark'] .lookup {
+  --surface: #2c2c2e;
+  --action: var(--ifm-color-primary-lightest);
+  --on-action: #04122a;
+  color-scheme: dark;
+}
+
+.preview {
+  display: block;
+  border-radius: 16px;
+  text-align: center;
+  line-height: 2.5;
+  font-size: .875rem;
+  color: var(--action);
+  cursor: zoom-in;
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: inherit;
+}
+
+@media screen {
+  [data-theme='dark'] .preview img { filter: brightness(.88); }
+}
+
+.actions,
+.downloads,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.actions {
+  width: fit-content;
+  margin: .25rem auto 0;
+  padding: .375rem;
+  font-size: .9375rem;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 6%);
+}
+
+.actions a,
+.lookup button,
+.filters input,
+.filters select {
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: .5rem .75rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--surface);
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .375rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.actions .reader {
+  padding-inline: 1.125rem;
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.downloads { padding-inline: .5rem; gap: .25rem; }
+.downloads a { padding-inline: .5rem; }
+.actions a:active,
+.lookup button:active { opacity: .8; }
+
+.poster :focus-visible,
+.lookup :focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+.filters { justify-content: start; margin-bottom: .875rem; }
+.filters input { flex: 1 1 14rem; cursor: text; }
+.filters input::placeholder { color: var(--ifm-color-emphasis-700); }
+.filters output { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+
+.scroll {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  margin-bottom: 1rem;
+}
+
+.lookup .scroll table {
+  display: table;
+  min-width: 38rem;
+  font-size: .9rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.scroll table :is(th, td) {
+  border: none;
+  padding: .625rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.scroll table thead th { padding: 0; background: var(--surface); }
+.scroll table tbody th { white-space: nowrap; background: inherit; }
+.scroll table tr { border: 0; }
+.scroll table tbody tr:hover { background: var(--surface); }
+.scroll th button { text-align: start; padding-inline: .625rem; width: 100%; }
+.scroll th button:hover,
+.filters button:hover { text-decoration: underline; }
+.scroll button:focus-visible { outline-offset: -3px; }
+
+@media print {
+  .actions, .filters { display: none; }
+  .scroll { overflow: visible; }
+  .lookup .scroll table { min-width: 0; font-size: 9pt; }
+  .scroll tr { break-inside: avoid; }
+}

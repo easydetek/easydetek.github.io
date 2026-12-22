@@ -13,13 +13,19 @@ EDK60 面向需要快速验证 EasyDetek 雷达方案的工程师与集成商：
 
 结合 [ed_radar 组件](/opensource/开源软件/ed-radar)，可在 ESP-IDF 中以统一 API 快速对接 EasyDetek 雷达模组，无需关注各型号的协议细节。
 
+## 引脚图
+
+打开 [EDK60 引脚图（Pinout）](./pinout)，查找排针位置和对应的 GPIO，也可下载高清图或 A3 打印版。
+
+[<img src="/edk60/pinout/EDK60-Pinout-preview.png" alt="查看 EDK60 开发板引脚图" width="420" loading="lazy" />](./pinout)
+
 ## 示例工程
 
 - **[EDK60 多工程 Demo（ed_edk60_demos）](/opensource/开源软件/ed-edk60-demos)** —— **20 个** ESP-IDF demo（含 EDV11P 人数统计、EDV163 水位监测、EDV163 挥手识别三套雷达桥，以及 EDX106 门锁感应 I2C 主控）
   （GPIO / UART / ADC / Wi-Fi / BLE / 低功耗 / 雷达透传），一套工程用 menuconfig 单选编译，
   含板级支持包、引脚表与避坑清单；源码仓库
   [easydetek/ed_edk60_demos](https://github.com/easydetek/ed_edk60_demos)
-- **[EDK60 Arduino 快速入门（v0.1.0 开发版）](/opensource/开源软件/edk60-arduino)** —— Arduino 开发（开发版）：用 Arduino IDE 2 安装板级包与 EDK60 外设库，编译板载 LED、按键、ADC、I²C 与雷达电源示例。开发包需向 EasyDetek 官方获取；示例现象为代码设计目标，需实机核对。
+- **[EDK60 Arduino 快速入门（v0.1.0 开发版）](/opensource/开源软件/edk60-arduino)** —— Arduino 开发（开发版）：用 Arduino IDE 2 安装板级包与 EDK60 外设库，编译板载 LED、按键、ADC、I²C 与雷达电源示例。开发包需向 EasyDetek 官方获取；首次上板请用裸板运行 Blink，观察 L 灯是否按预期闪烁。
 
 ## 应用案例
 
@@ -86,4 +92,4 @@ EDK60 面向需要快速验证 EasyDetek 雷达方案的工程师与集成商：
 
 - [原理图（SCH_EDK60_VA）](./attachments#原理图)：完整电路设计，PDF 格式
 
-更多硬件资料（用户手册、引脚映射表、示例工程等）将陆续发布在[附件与资料](./attachments)页。
+更多硬件资料（用户手册、示例工程等）将陆续发布在[附件与资料](./attachments)页。

@@ -66,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File .\build_all.ps1
 
 | # | demo | 目的 | 关键观察点 |
 |---|---|---|---|
-| 3.1 | `radar_power` | 3.3V_RADAR 使能时序 + 雷达 UART 观测 | 演示一次**关→开**电源复位；**丝印 “L” 的橙灯亮 = 雷达已上电**；未插模组会给出静默诊断；BOOT 键切换电源 |
+| 3.1 | `radar_power` | 3.3V_RADAR 使能时序 + 雷达 UART 观测 | 演示一次**关→开**电源复位；`RADAR` 红灯亮表示雷达电源轨有电，不能靠 `L` 橙灯判断供电；未插模组会给出静默诊断；BOOT 键切换电源 |
 | 3.2 | `led_sequence` | LEDC PWM 灯效编排 | 5 种灯效（交替 / 呼吸 / 追光 / 交叉呼吸 / SOS），BOOT 键循环 |
 | 3.3 | `i2c_scan` | I2C 总线扫描 | 打印地址网格 + 常见器件识别；**空板扫不到是正常现象** |
 
@@ -76,7 +76,7 @@ powershell -ExecutionPolicy Bypass -File .\build_all.ps1
 |---|---|---|---|
 | 4.1 | `deep_sleep` | 深睡 + 三种唤醒源 | 打印唤醒原因与累计次数；LED 闪次编码唤醒源；EXT1 仅 IO0–IO7 |
 | 4.2 | `nvs_rw` | NVS 读写 / 统计 | 打印「本机第 N 次启动」、键值清单、分区使用统计 |
-| 4.3 | `usb_serial_bridge` | 原生 USB ⇄ UART 桥（调试视图） | PC 出现 USB 串行设备；本地回环可验证 USB 通路。⚠ **实际单向**：「雷达→USB」可用，「USB→雷达」因 UART1 的 TX 未布线而物理不通 |
+| 4.3 | `usb_serial_bridge` | 原生 USB ⇄ UART 桥（调试视图） | PC 出现 USB 串行设备；本地回环可验证 USB 通路。此示例记录的是单向传输（雷达→USB）；USB→雷达能否转发取决于固件的串口配置和转发逻辑 |
 
 **雷达透传组**
 
@@ -90,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File .\build_all.ps1
 ## 只想在 PC 上看雷达数据：三步
 
 1. 选 demo 并烧录：`build_all.ps1 -Demo radar_bridge` → `idf.py -p COM<x> flash`
-2. 看**控制台**（H2 排针 D0/RX(IO16)、D1/TX(IO17)，**115200**）确认识别到雷达与波特率
+2. 看**控制台**（H2.7：GPIO16，TX/D1；H2.8：GPIO17，RX/D0；**115200**）确认识别到雷达与波特率
 3. 在 PC 上打开**USB 串行设备**（VID 303A）收原始字节——波特率随意（USB CDC 不依赖波特率）
 
 :::warning 日志与数据是两条链路
@@ -124,10 +124,10 @@ C6 的 USB Serial/JTAG 只有一个外设。若把控制台日志也接到 USB�
 | 事项 | 说明 |
 |---|---|
 | 雷达引脚（已实测） | 模组 TX→**IO4**、模组 RX←**IO5**、电源 EN=**IO14**、橙灯=IO15。早期按图纸推断「EN=IO15、RX=IO14」两个都错，已由 2026-10-15 上板实测推翻 |
-| 模组必须插 H3 | H4 的 `T` 脚与电源使能同网络，插 H4 会互相干扰 |
+| 模组只插内排 H3 | 插拔前断开 USB-C 和所有外部电源。H3 与外排 H4 的同号孔相连，但编号方向相反，勿插 H4。孔位见 [EDK60 引脚图](../开源硬件/EDK60/pinout) |
 | 射频默认关闭 | 必须下发 `turn_on`，否则没有任何体征数据 |
 | 增益过大会恒为 0 | 出厂 `gain=4 / boost=0` 会让心率呼吸永远算不出来，需 `set_gain 0.5` + `set_boost 2` |
-| 雷达接口只有 RX | IO15 被电源使能占用，且 C6 的 UART1 无 IOMUX 默认引脚，H4 上没有给雷达的独立 TX —— 无法主动向雷达发命令（`usb_serial_bridge` 因此是单向的） |
+| 雷达串口收发 | 主控从 H3.5（GPIO4）接收，经 H3.6（GPIO5）发送。能否从 USB 向雷达转发命令取决于所用固件 |
 | USB 是单一外设 | USB Serial/JTAG 只有一个，PC 上只呈现一个 COM 口；JTAG 与数据分时复用，不开调试器不占链路 |
 | IO8 / IO9 是 strapping | 复位瞬间不要外接强驱动；IO9 同时是 BOOT 键，上电按住会进下载模式 |
 | IO12 / IO13 被 USB 占用 | 拿去当 GPIO 会失去 USB 串口与调试能力 |

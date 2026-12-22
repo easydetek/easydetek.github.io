@@ -1,0 +1,35 @@
+---
+title: EDK60 Pinout
+sidebar_label: Pinout
+sidebar_position: 2
+description: Find all 48 EDK60 header positions by GPIO, back silkscreen or Arduino constant. Check radar socket wiring and RESET and BOOT restrictions.
+---
+
+import {PinoutPoster, PinTable} from '@site/src/components/Edk60Pinout';
+
+For EDK60_VA V1.0 (ESP32-C6-MINI-1) and Arduino board package v0.1.0. The poster and interactive view are in Chinese.
+
+<PinoutPoster />
+
+## Radar socket and buttons
+
+:::warning[Insert the radar module only in H3, the inner row]
+Disconnect USB-C and all external power before inserting or removing the module. Matching pin numbers on H3 and H4 are connected, but the rows run in opposite directions. Never insert the module in H4, the outer row. H3.2 (P) connects to GPIO1, not power. H3.3 (V) connects to `3.3V_RADAR` and H3.4 (G) to GND.
+:::
+
+- **RESET (SW1)** resets the board. The active-low `~RESET` signal on H5.3 connects to the module’s EN pin through D4 and R12, not directly.
+- **BOOT (SW2)** shares GPIO9 with the TX indicator. Pressing BOOT grounds GPIO9. **Never drive GPIO9 high in push-pull mode.** Use an open-drain output to pull it low. Otherwise, leave it in a high-impedance state.
+- **During reset**, avoid strong external drive on GPIO4, GPIO5, GPIO8, GPIO9 and GPIO15.
+
+## Wiring and shared signals
+
+- **IOREF** on H5.2 connects to 3.3 V through R38. Use it only as a voltage reference. Do not power peripherals from it or apply an external voltage to it. Power net names do not specify input voltage limits or current capacity.
+- **Analog inputs and radar UART**: A0–A5 on H6 map to GPIO0–GPIO5 in order. H6 and the radar socket share these pins through separate series resistors. Never drive the same signal from both headers at once. The radar UART receives on GPIO4 and transmits on GPIO5, so A4 and A5 are unavailable for analog sampling while it is active. GPIO14 controls radar power and GPIO15 controls the L LED.
+- **Wire and UART0**: Wire defaults to GPIO6 (SDA) and GPIO7 (SCL). The reserved pull-up resistors R13 and R14 are not in the BOM. UART0 transmits on GPIO16 and receives on GPIO17.
+- **Native USB**: Do not use GPIO12 (D−) or GPIO13 (D+) as general-purpose I/O while native USB is active.
+
+## Pin table (48 positions)
+
+The diagram shows the component side. Wire by pin number and net. The letters on H3 and the labels D0–D13 are back silkscreen markings, not Arduino constants. **D8–D11 connect only to test points and have no GPIOs.** Use GPIO numbers or the Arduino constants below in code. The board package does not define default SPI pins.
+
+<PinTable />

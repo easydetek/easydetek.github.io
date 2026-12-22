@@ -1,6 +1,6 @@
 ---
 title: "附件与资料"
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 # EDK60 附件与资料
@@ -10,6 +10,11 @@ sidebar_position: 2
 ## 原理图
 
 - **[SCH_EDK60_VA.pdf](./assets/SCH_EDK60_VA.pdf)** —— EDK60 原理图（VA 版本），PDF 格式
+
+## 引脚图
+
+- [EDK60 引脚图（Pinout）](./pinout) · [打开交互版](pathname:///edk60/pinout/EDK60-Pinout.html)
+- 下载：<a href="/edk60/pinout/EDK60-Pinout.png" download>高清 PNG</a> · <a href="/edk60/pinout/EDK60-Pinout-A3.pdf" download>A3 打印版 PDF</a> · <a href="/edk60/pinout/EDK60-Pinout.svg" download>矢量图 SVG</a>
 
 ## 固件
 
@@ -46,7 +51,6 @@ sidebar_position: 2
 
 ## 其他资料
 
-用户手册、引脚映射表等资料将持续补充到本页；如需获取未列出的资料，请联系
+用户手册等资料将持续补充到本页；如需获取未列出的资料，请联系
 [support@easydetek.com](mailto:support@easydetek.com)。
-
 
