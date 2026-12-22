@@ -85,10 +85,30 @@ v0.1.0 的 `radarPowerOff()` 只把 IO14 拉低，不会停掉雷达串口（UAR
 - **Radar_Power：** 只在雷达座空着、不插模组时运行。按代码设计，RADAR 红灯应亮 3 s、灭 3 s，串口同时报告开关状态。红灯只表示雷达供电这一路有电，L 灯不反映雷达供电。实际灯态和串口输出要实板核对；若与命令不符或供电异常，立即断开电源。
 - **Radar_Bridge：** 后续进阶，不建议新手接模组。它的用途是打开雷达供电后，在 USB 串口与雷达串口之间搬运原始字节，不额外打印提示。没有数据、安静或乱码都不能算运行成功。
 
-## 已知限制与卡住时先查什么
+## 已知限制与常见问题（Q&A）
 
 这是 v0.1.0 开发版，不是正式发布版。它适配 Espressif `esp32` 的 `3.3.13` 版本；其他 Core（ESP32 核心包）版本未保证，包括 4.0.0，别升级后再假定结果相同。v0.1.0 没有为 EDK60 定义默认 SPI 引脚，直接写 `#include <SPI.h>` 会编译失败；遇到这个错误，不要猜引脚编号或自己补定义绕过。
 
 - **开发板菜单找不到 EasyDetek EDK60：** 它不随 Espressif 的 `esp32` 包安装，开发板管理器里搜不到。核对首选项里的「项目文件夹位置」是否仍是专为 EDK60 设的文件夹，该文件夹下是否直接有 `hardware` 和 `libraries`，然后完全重启 IDE。
 - **Blink 能编译，BoardInfo 却报找不到 `EDK60.h`：** Blink 不依赖库，所以要查库是否在本次使用的 Sketchbook 里。确认 `libraries/EDK60` 存在且层级正确。若错误提到 SPI 默认引脚未定义，检查是否用了其他需要 SPI 的库；别猜引脚补定义。
 - **串口监视器空白：** Blink 和 LedSequence 不打印串口信息；Radar_Bridge 只搬字节，没有额外提示，不能把安静当成成功。看 BoardInfo 时，确认端口、数据线和 `USB CDC On Boot` 为 `Enabled`；松开 BOOT 后按一下 RESET（复位键），再看启动输出。仍无输出就记下板卡版本、端口、示例名和实际现象，不要凭猜测改接线。
+
+### Q：安装 ESP32 支持时提示 `Could not install Arduino_BuiltIn library`，下载 `LiquidCrystal-1.0.7.zip` 报 EOF，怎么办？
+
+这是 Arduino IDE 在安装附带的 `Arduino_BuiltIn` 库集合时，下载其中的 `LiquidCrystal` 库因网络连接中断失败了。它不等于 ESP32 核心损坏，也不是 EDK60 板包的问题；本教程的示例不需要 `LiquidCrystal`。
+
+1. **先看开发板管理器。** 如果 `esp32 by Espressif Systems` 的 `3.3.13` 已经显示为已安装，核心就是装好了。可以关闭这条内置库安装提示；确实要用 LiquidCrystal 时，再从「库管理器」单独安装。
+2. **如果 ESP32 还没装上，先换网络重试。** 如果你正在使用 VPN、代理或网络加速器，临时关闭后再试；也可以改用手机热点或其他 Wi-Fi。重启 IDE 后重新安装 `esp32` 的 `3.3.13`。如果反复弹 `Arduino_BuiltIn`，先关闭自动安装提示，再继续安装 ESP32 核心。
+3. **仍然失败时，可用 Arduino IDE 自带的命令行只安装 ESP32 核心。** 在 Windows 默认安装位置下打开 PowerShell，整行复制并执行：
+
+```powershell
+& 'C:\Program Files\Arduino IDE\resources\app\lib\backend\resources\arduino-cli.exe' --config-file "$env:USERPROFILE\.arduinoIDE\arduino-cli.yaml" core install esp32:esp32@3.3.13
+```
+
+再用同一入口检查：
+
+```powershell
+& 'C:\Program Files\Arduino IDE\resources\app\lib\backend\resources\arduino-cli.exe' --config-file "$env:USERPROFILE\.arduinoIDE\arduino-cli.yaml" core list
+```
+
+看到 `esp32:esp32 3.3.13` 后，重启 IDE，再看「工具 → 开发板」里是否出现 ESP32 系列。若你改过 Arduino IDE 的安装位置或数据目录，命令里的路径要换成自己的实际位置。
