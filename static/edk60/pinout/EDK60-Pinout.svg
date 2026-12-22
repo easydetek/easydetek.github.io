@@ -1,5 +1,5 @@
 <svg id="pinmap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2240" height="1784" viewBox="0 0 2240 1784" role="img" aria-labelledby="map-title map-desc">
-<title id="map-title">EDK60 Pinout</title><desc id="map-desc">元件面朝向读者，USB-C 在上方。左右两侧标出排针孔位和功能。SW1 用于复位，SW2 为 BOOT 键。底部放大图按相同方向显示雷达座 H3 和 H4。</desc>
+<title id="map-title">EDK60 Pinout</title><desc id="map-desc">元件面朝向读者，USB-C 在上方。左右两侧标出排针孔位和功能。SW1 用于复位，SW2 为 BOOT 键。底部放大图按相同方向显示雷达座 H3 和 H4。现有实测采用内排 H3 正向安装。外排 H4 为反向安装位，需将模组在板面内旋转 180°。插拔前断开全部电源。不可同向平移到 H4，也不可在原排掉头。P 不是电源。</desc>
 <rect x="0" y="0" width="2240" height="1784" rx="0" fill="#ffffff"/>
 <text x="54" y="91" text-anchor="start" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="76" font-weight="750" fill="#161b25" data-limit="262">EDK60</text>
 <text x="320" y="91" text-anchor="start" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="62" font-weight="550" fill="#28364a">Pinout</text>
@@ -3665,7 +3665,7 @@
 <rect class="ring" x="1167" y="1424" width="140" height="91" rx="14" fill="none" stroke="#087454" stroke-width="4" opacity="0"/></g>
 <text x="58" y="1565" text-anchor="start" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="31" font-weight="700" fill="#161b25">H4</text>
 <text x="58" y="1599" text-anchor="start" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="21" font-weight="550" fill="#536173">外排</text>
-<g class="pad" data-id="H4.8" data-search="H4.8 H4-8 GPIO3 雷达座 外排 · 勿插模块 R37 模拟" data-cat="adc"><title>H4.8  /  GPIO3  /  外排 · 勿插模块  /  串阻 R37</title>
+<g class="pad" data-id="H4.8" data-search="H4.8 H4-8 GPIO3 雷达座 雷达座外排 R37 模拟" data-cat="adc"><title>H4.8  /  GPIO3  /  雷达座外排  /  串阻 R37</title>
 <rect x="131" y="1526" width="140" height="91" rx="14" fill="#ddf6ec"/>
 <circle cx="182" cy="1552" r="10" fill="#087454"/>
 <circle cx="182" cy="1552" r="4" fill="white"/>
@@ -3673,7 +3673,7 @@
 <text x="201" y="1599" text-anchor="middle" font-family="Consolas,Menlo,DejaVu Sans Mono,Microsoft YaHei,monospace" font-size="24" font-weight="700" fill="#087454" data-limit="133">GPIO3</text>
 <circle class="ring" cx="929.764" cy="1266" r="15" fill="none" stroke="#ffce56" stroke-width="4" opacity="0"/>
 <rect class="ring" x="131" y="1526" width="140" height="91" rx="14" fill="none" stroke="#087454" stroke-width="4" opacity="0"/></g>
-<g class="pad" data-id="H4.7" data-search="H4.7 H4-7 GPIO2 雷达座 外排 · 勿插模块 R36 模拟" data-cat="adc"><title>H4.7  /  GPIO2  /  外排 · 勿插模块  /  串阻 R36</title>
+<g class="pad" data-id="H4.7" data-search="H4.7 H4-7 GPIO2 雷达座 雷达座外排 R36 模拟" data-cat="adc"><title>H4.7  /  GPIO2  /  雷达座外排  /  串阻 R36</title>
 <rect x="279" y="1526" width="140" height="91" rx="14" fill="#ddf6ec"/>
 <circle cx="330" cy="1552" r="10" fill="#087454"/>
 <circle cx="330" cy="1552" r="4" fill="white"/>
@@ -3681,7 +3681,7 @@
 <text x="349" y="1599" text-anchor="middle" font-family="Consolas,Menlo,DejaVu Sans Mono,Microsoft YaHei,monospace" font-size="24" font-weight="700" fill="#087454" data-limit="133">GPIO2</text>
 <circle class="ring" cx="961.26" cy="1266" r="15" fill="none" stroke="#ffce56" stroke-width="4" opacity="0"/>
 <rect class="ring" x="279" y="1526" width="140" height="91" rx="14" fill="none" stroke="#087454" stroke-width="4" opacity="0"/></g>
-<g class="pad" data-id="H4.6" data-search="H4.6 H4-6 GPIO5 雷达座 外排 · 勿插模块 R35 模拟" data-cat="adc"><title>H4.6  /  GPIO5  /  外排 · 勿插模块  /  串阻 R35</title>
+<g class="pad" data-id="H4.6" data-search="H4.6 H4-6 GPIO5 雷达座 雷达座外排 R35 模拟" data-cat="adc"><title>H4.6  /  GPIO5  /  雷达座外排  /  串阻 R35</title>
 <rect x="427" y="1526" width="140" height="91" rx="14" fill="#ddf6ec"/>
 <circle cx="478" cy="1552" r="10" fill="#087454"/>
 <circle cx="478" cy="1552" r="4" fill="white"/>
@@ -3689,7 +3689,7 @@
 <text x="497" y="1599" text-anchor="middle" font-family="Consolas,Menlo,DejaVu Sans Mono,Microsoft YaHei,monospace" font-size="24" font-weight="700" fill="#087454" data-limit="133">GPIO5</text>
 <circle class="ring" cx="992.756" cy="1266" r="15" fill="none" stroke="#ffce56" stroke-width="4" opacity="0"/>
 <rect class="ring" x="427" y="1526" width="140" height="91" rx="14" fill="none" stroke="#087454" stroke-width="4" opacity="0"/></g>
-<g class="pad" data-id="H4.5" data-search="H4.5 H4-5 GPIO4 雷达座 外排 · 勿插模块 R34 模拟" data-cat="adc"><title>H4.5  /  GPIO4  /  外排 · 勿插模块  /  串阻 R34</title>
+<g class="pad" data-id="H4.5" data-search="H4.5 H4-5 GPIO4 雷达座 雷达座外排 R34 模拟" data-cat="adc"><title>H4.5  /  GPIO4  /  雷达座外排  /  串阻 R34</title>
 <rect x="575" y="1526" width="140" height="91" rx="14" fill="#ddf6ec"/>
 <circle cx="626" cy="1552" r="10" fill="#087454"/>
 <circle cx="626" cy="1552" r="4" fill="white"/>
@@ -3697,7 +3697,7 @@
 <text x="645" y="1599" text-anchor="middle" font-family="Consolas,Menlo,DejaVu Sans Mono,Microsoft YaHei,monospace" font-size="24" font-weight="700" fill="#087454" data-limit="133">GPIO4</text>
 <circle class="ring" cx="1024.25" cy="1266" r="15" fill="none" stroke="#ffce56" stroke-width="4" opacity="0"/>
 <rect class="ring" x="575" y="1526" width="140" height="91" rx="14" fill="none" stroke="#087454" stroke-width="4" opacity="0"/></g>
-<g class="pad" data-id="H4.4" data-search="H4.4 H4-4 GND 雷达座 外排 · 勿插模块  接地" data-cat="gnd"><title>H4.4  /  GND  /  外排 · 勿插模块</title>
+<g class="pad" data-id="H4.4" data-search="H4.4 H4-4 GND 雷达座 雷达座外排  接地" data-cat="gnd"><title>H4.4  /  GND  /  雷达座外排</title>
 <rect x="723" y="1526" width="140" height="91" rx="14" fill="#e7ebf0"/>
 <circle cx="774" cy="1552" r="10" fill="#303a4e"/>
 <circle cx="774" cy="1552" r="4" fill="white"/>
@@ -3705,7 +3705,7 @@
 <text x="793" y="1599" text-anchor="middle" font-family="Consolas,Menlo,DejaVu Sans Mono,Microsoft YaHei,monospace" font-size="24" font-weight="700" fill="#303a4e" data-limit="133">GND</text>
 <circle class="ring" cx="1055.75" cy="1266" r="15" fill="none" stroke="#ffce56" stroke-width="4" opacity="0"/>
 <rect class="ring" x="723" y="1526" width="140" height="91" rx="14" fill="none" stroke="#303a4e" stroke-width="4" opacity="0"/></g>
-<g class="pad" data-id="H4.3" data-search="H4.3 H4-3 3.3V_RADAR 雷达座 外排 · 勿插模块  供电" data-cat="v"><title>H4.3  /  3.3V_RADAR  /  外排 · 勿插模块</title>
+<g class="pad" data-id="H4.3" data-search="H4.3 H4-3 3.3V_RADAR 雷达座 雷达座外排  供电" data-cat="v"><title>H4.3  /  3.3V_RADAR  /  雷达座外排</title>
 <rect x="871" y="1526" width="140" height="91" rx="14" fill="#ffe8ee"/>
 <circle cx="922" cy="1552" r="10" fill="#b52245"/>
 <circle cx="922" cy="1552" r="4" fill="white"/>
@@ -3713,7 +3713,7 @@
 <text x="941" y="1599" text-anchor="middle" font-family="Consolas,Menlo,DejaVu Sans Mono,Microsoft YaHei,monospace" font-size="20" font-weight="700" fill="#b52245" data-limit="133">3.3V_RADAR</text>
 <circle class="ring" cx="1087.24" cy="1266" r="15" fill="none" stroke="#ffce56" stroke-width="4" opacity="0"/>
 <rect class="ring" x="871" y="1526" width="140" height="91" rx="14" fill="none" stroke="#b52245" stroke-width="4" opacity="0"/></g>
-<g class="pad" data-id="H4.2" data-search="H4.2 H4-2 GPIO1 雷达座 外排 · 勿插模块 R33 模拟" data-cat="adc"><title>H4.2  /  GPIO1  /  外排 · 勿插模块  /  串阻 R33</title>
+<g class="pad" data-id="H4.2" data-search="H4.2 H4-2 GPIO1 雷达座 雷达座外排 R33 模拟" data-cat="adc"><title>H4.2  /  GPIO1  /  雷达座外排  /  串阻 R33</title>
 <rect x="1019" y="1526" width="140" height="91" rx="14" fill="#ddf6ec"/>
 <circle cx="1070" cy="1552" r="10" fill="#087454"/>
 <circle cx="1070" cy="1552" r="4" fill="white"/>
@@ -3721,7 +3721,7 @@
 <text x="1089" y="1599" text-anchor="middle" font-family="Consolas,Menlo,DejaVu Sans Mono,Microsoft YaHei,monospace" font-size="24" font-weight="700" fill="#087454" data-limit="133">GPIO1</text>
 <circle class="ring" cx="1118.74" cy="1266" r="15" fill="none" stroke="#ffce56" stroke-width="4" opacity="0"/>
 <rect class="ring" x="1019" y="1526" width="140" height="91" rx="14" fill="none" stroke="#087454" stroke-width="4" opacity="0"/></g>
-<g class="pad" data-id="H4.1" data-search="H4.1 H4-1 GPIO0 雷达座 外排 · 勿插模块 R32 模拟" data-cat="adc"><title>H4.1  /  GPIO0  /  外排 · 勿插模块  /  串阻 R32</title>
+<g class="pad" data-id="H4.1" data-search="H4.1 H4-1 GPIO0 雷达座 雷达座外排 R32 模拟" data-cat="adc"><title>H4.1  /  GPIO0  /  雷达座外排  /  串阻 R32</title>
 <rect x="1167" y="1526" width="140" height="91" rx="14" fill="#ddf6ec"/>
 <circle cx="1218" cy="1552" r="10" fill="#087454"/>
 <circle cx="1218" cy="1552" r="4" fill="white"/>
@@ -3729,7 +3729,8 @@
 <text x="1237" y="1599" text-anchor="middle" font-family="Consolas,Menlo,DejaVu Sans Mono,Microsoft YaHei,monospace" font-size="24" font-weight="700" fill="#087454" data-limit="133">GPIO0</text>
 <circle class="ring" cx="1150.24" cy="1266" r="15" fill="none" stroke="#ffce56" stroke-width="4" opacity="0"/>
 <rect class="ring" x="1167" y="1526" width="140" height="91" rx="14" fill="none" stroke="#087454" stroke-width="4" opacity="0"/></g>
-<text x="56" y="1663" text-anchor="start" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="650" fill="#934204" data-limit="1252">插拔前断开全部电源。雷达模块仅使用 H3，勿插 H4。P 不是电源。</text>
+<text x="56" y="1652" text-anchor="start" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="600" fill="#161b25" data-limit="1252">现有实测采用内排 H3 正向安装。外排 H4 为反向安装位，需将模组在板面内旋转 180°。</text>
+<text x="56" y="1685" text-anchor="start" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="650" fill="#934204" data-limit="1252">插拔前断开全部电源。不可同向平移到 H4，也不可在原排掉头。P 不是电源。</text>
 <path d="M1345 1373L1345 1668" stroke="#dce2ea" stroke-width="2"/>
 <text x="1395" y="1397" text-anchor="start" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="32" font-weight="700" fill="#161b25">复用与限制</text>
 <text x="1396" y="1451" text-anchor="start" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="24" font-weight="700" fill="#161b25" data-limit="132">A0–A5</text>

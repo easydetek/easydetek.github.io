@@ -3,7 +3,7 @@
 """生成 EDV163-N-03 人体存在检测系列的配图（SVG）。
 
 产出到 static/img/edk60/：
-  edv163-presence-wiring.svg    接线（模组 5 根线 → H3 排针 → EDK60 网络）
+  edv163-presence-wiring.svg    接线（H3 正装与 H4 反装对应的六个信号）
   edv163-presence-geometry.svg  安装几何（吊装 vs 侧装、z/挂高/检测范围/屏蔽区）
   edv163-presence-frame.svg     V1.4 帧结构（11+N、校验和覆盖范围、0x81 九字节）
 
@@ -111,54 +111,54 @@ class Svg:
 def fig_wiring() -> Svg:
     s = Svg(1200, 680,
             "EDV163-N-03 与 EDK60 的接线",
-            "模组 5 根线经 H3 排针接到 EDK60：上行 T→IO4、下行 A→IO5、电源 V/P→3.3V_RADAR、G→GND、RES 空置；禁止插 H4，禁止带电插拔")
-    s.title("接线：模组 5 根线 → H3 排针 → EDK60",
-            "H3 与 H4 信号集合相同但顺序相反（H3 = RES A R T G V P ／ H4 = RES P V G R T A）；串口 256000 8N1 无流控")
+            "实测示例用 H3 正装。设计也支持模组在板面内旋转 180° 后插入 H4。两排同号同网：2=P，3=V，4=G，5=T，6=R，7=A。插拔前整板断电。")
+    s.title("EDV163-N-03 与 EDK60_VA：H3 正装与 H4 反装",
+            "元件面朝上，USB-C 在上方。从左向右，内排 H3 为 1 至 8，外排 H4 为 8 至 1。同号孔接同一网络。串口 256000 8N1，无流控。")
 
-    heads = [(96, "模组侧（EDV163-N-03）"), (470, "H3 排针（丝印，文档只标注 7 脚）"), (820, "EDK60 侧网络")]
+    heads = [(96, "模组信号（按孔号排列）"), (470, "H3 正装 / H4 反装"), (820, "EDK60 侧网络")]
     for x, t in heads:
         s.text(x, 112, t, 12.5, SUB, weight="700")
 
     rows = [
-        ("T", "模组 TX", "T", "第 4 脚", "IO4", "模组 TX → MCU RX ｜ 上行：状态、坐标全靠这条", BRAND, None),
-        ("A", "模组 RX", "A", "第 2 脚", "IO5", "MCU TX → 模组 RX ｜ 下行：发 GET / SET", OK, None),
-        ("V+P", "3.3 V（两脚并联）", "V / P", None, "3.3V_RADAR", "3.3 V 单电源，不需要电平转换", WARN, None),
-        ("G", "GND", "G", None, "GND", "共地（唯一地）", SUB, None),
-        ("RES", "复位（本方案不用）", "RES", None, "—", "空置；T-01 的 A/R 定论前不要插满脚", MUTED, "6 4"),
+        ("P", "不是电源", "H3.2 / H4.2", "GPIO1", "本例串口通信不用此脚，不能接电源", SUB, 0),
+        ("V", "电源输入", "H3.3 / H4.3", "3.3V_RADAR", "板上雷达稳压器供电，3.3 V", WARN, -1),
+        ("G", "共地", "H3.4 / H4.4", "GND", "板卡与模组共地", SUB, 0),
+        ("T", "模组 TX", "H3.5 / H4.5", "GPIO4", "模组 TX → 主控 RX：状态、坐标和应答", BRAND, 1),
+        ("R", "模组 RX", "H3.6 / H4.6", "GPIO5", "主控 TX → 模组 RX：GET / SET 命令", OK, -1),
+        ("A", "非串口信号", "H3.7 / H4.7", "GPIO2", "本例串口通信不用此脚", SUB, 0),
     ]
 
-    y0, dy = 150, 66
-    for i, (ml, msub, hl, hsub, net, note, color, dash) in enumerate(rows):
+    y0, dy = 126, 60
+    for i, (ml, msub, hl, net, note, color, direction) in enumerate(rows):
         y = y0 + i * dy
         # 模组侧（引脚名 + 说明都在框内，箭头不再压字）
-        s.rect(90, y, 156, 54, "#ffffff", color, rx=8, sw=1.6, dash=dash)
+        s.rect(90, y, 156, 54, "#ffffff", color, rx=8, sw=1.6)
         s.text(168, y + 23, ml, 15, color, "middle", "700", mono=True)
-        s.text(168, y + 42, msub, 10.5, SUB, "middle")
-        # 排针（丝印 + 脚号都在框内）
-        s.rect(462, y, 160, 54, "#ffffff", color, rx=8, sw=1.6, dash=dash)
-        s.text(542, y + 23, hl, 14, color, "middle", "700", mono=True)
-        if hsub:
-            s.text(542, y + 42, hsub, 10.5, MUTED, "middle")
+        s.text(168, y + 42, msub, 12, SUB, "middle")
+        s.rect(462, y, 160, 54, "#ffffff", color, rx=8, sw=1.6)
+        s.text(542, y + 32, hl, 15, color, "middle", "700", mono=True)
         # 网络
         s.text(820, y + 24, net, 15, color, weight="700", mono=True)
-        s.text(820, y + 42, note, 11.5, SUB)
-        # 连线
-        s.line(246, y + 27, 462, y + 27, color, 1.8, dash, marker=True)
-        s.line(622, y + 27, 812, y + 27, color, 1.8, dash, marker=True)
+        s.text(820, y + 42, note, 12, SUB)
+        for x1, x2 in ((246, 462), (622, 812)):
+            if direction < 0:
+                x1, x2 = x2, x1
+            s.line(x1, y + 27, x2, y + 27, color, 1.8, marker=bool(direction))
 
     # 电源使能（板载，不是模组引脚）
     s.rect(90, 492, 520, 66, "#f8fafc", LINE, rx=10)
-    s.text(106, 516, "雷达电源使能 = IO14（板载，不从模组取）", 13, INK, weight="700")
-    s.text(106, 537, "高有效、上电常高；丝印 RADAR 的红灯亮 = 模组已上电", 12, SUB)
+    s.text(106, 516, "实测示例：H3 正装。设计支持：在板面内旋转 180° 后插入 H4。", 13, INK, weight="700")
+    s.text(106, 537, "两种装法的电源和信号对应相同。现有实测记录只覆盖 H3 正装。", 12, SUB)
 
-    # 禁止 H4 / 带电插拔
+    # 换排时注意方向，禁止带电插拔
     s.rect(626, 492, 484, 66, "#fff7ed", "#fed7aa", rx=10)
-    s.text(642, 516, "✗ 不要插 H4　✗ 不要带电插拔", 13, WARN, weight="700")
-    s.text(642, 537, "H4 顺序相反：插错会电源与数据互相干扰，症状是「红灯亮着却一字节都没有」", 11.5, "#9a3412")
+    s.text(642, 516, "不要原方向平移到 H4，也不要在 H3 原排掉头。", 13, WARN, weight="700")
+    s.text(642, 537, "这两种错插都会使 V 接到 GPIO5、T 接到 GND，有损坏风险。", 12, "#9a3412")
 
-    s.text(48, 600, "为什么这 5 根就够：模组只出串口 + 电源；雷达电源使能由板子控制，可通过 IO14 做一次硬复位。", 12.5, SUB)
-    s.text(48, 624, "别照抄人数统计 / 水位那两套的引脚顺序——同板不同固件，但 H3 的 T/A 位置一致，最容易错的是「插 H4」。", 12.5, SUB)
-    s.text(48, 656, "协议侧：帧长 = 11 + N、无帧尾、不做字节转义（V1.4）。", 12, MUTED)
+    s.text(48, 585, "插拔前拔掉 USB-C，断开外部电源和可能反向供电的信号线。复位、拉低 GPIO14 或红灯熄灭都不能代替整板断电。", 13, WARN, weight="700")
+    s.text(48, 609, "两排都用第 2 至 7 孔，1、8 孔留空。GPIO14 控制雷达稳压器，默认关闭，固件拉高后供电。RADAR 红灯只表示电源轨有电。", 12.5, SUB)
+    s.text(48, 633, "H3 从左到右：GPIO0、GPIO1、3.3V_RADAR、GND、GPIO4、GPIO5、GPIO2、GPIO3。H4 顺序相反。", 12.5, SUB)
+    s.text(48, 656, "协议侧：帧长 = 11 + N、无帧尾、不做字节转义（V1.4）。", 12, SUB)
     return s
 
 

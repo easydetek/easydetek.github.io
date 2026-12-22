@@ -60,9 +60,9 @@
   <h2>开始前，确认三件事</h2>
   <table>
     <tr><th>✅</th><th>检查项</th><th>怎么确认</th></tr>
-    <tr><td>1</td><td>EDX106 模组已插在板子的 <b>H3</b>，<b>5 根线全接</b>：
-      <code>V→V</code>、<code>G→G</code>、<code>SCL→T</code>、<code>SDA→R</code>、<code>OUT→A</code></td>
-      <td>H3 丝印 <code>RES A R T G V P</code>。本固件用 <b>IO4=SCL / IO5=SDA / IO2=OUT（A）</b>，
+    <tr><td>1</td><td>整板断电后，用 <b>5 根跳线</b>把 EDX106 接到 <b>H3</b>：
+      <code>V→H3.3</code>、<code>G→H3.4</code>、<code>SCL→H3.5（T，GPIO4）</code>、<code>SDA→H3.6（R，GPIO5）</code>、<code>OUT→H3.7（A，GPIO2）</code></td>
+      <td>元件面朝上、USB-C 在上方，内排 H3 从左到右为 1 至 8。H3.3 是雷达电源，H3.4 是地，H3.2（P）不能接电源。
         IO14 拉高给模组上电。<b>接反 SCL/SDA 的典型现象是 <code>err I2C_NO_DEVICE</code></b></td></tr>
     <tr><td>2</td><td><b>不需要任何外部电阻</b></td>
       <td>固件用 C6 <b>内部上拉 + 100 kHz</b> 已在实物上稳定跑通（<code>i2c ok … pullup=internal</code>）。
@@ -159,8 +159,8 @@
     <tr><td>固件名</td><td>door_lock_edx106（纯 I2C 主控，<b>非透传</b>；工程内 20 个 demo 中的第 5.5 个）</td></tr>
     <tr><td>目标芯片 / 板子</td><td>ESP32-C6 · EDK60_VA V1.0</td></tr>
     <tr><td>雷达模组</td><td>EDX106（AT10LP1T1RDB，10.525 GHz，I2C 从机 <b>0x28</b>，≤400 kHz）</td></tr>
-    <tr><td>接线</td><td><b>5 根</b>：V→H3 V · G→H3 G · <b>SCL→H3 T（IO4）</b> · <b>SDA→H3 A（IO5）</b> ·
-      <b>OUT→H3 A（IO2）</b>；IO14 拉高给模组上电</td></tr>
+    <tr><td>接线</td><td><b>5 根</b>：V→H3.3 · G→H3.4 · <b>SCL→H3.5（T，GPIO4）</b> · <b>SDA→H3.6（R，GPIO5）</b> ·
+      <b>OUT→H3.7（A，GPIO2）</b>；IO14 拉高给模组上电</td></tr>
     <tr><td>外部元件</td><td><b>不需要</b>（内部上拉 + 100 kHz 已实测稳定）；长线/扫不到 0x28 时才建议 2×4.7 kΩ</td></tr>
     <tr><td>I2C 频率</td><td><b>100 kHz</b>，内部上拉（<code>pullup=internal</code>）</td></tr>
     <tr><td>串口参数</td><td><b>115200</b> · 8N1 · 无流控（原生 USB CDC，免驱）</td></tr>
@@ -195,11 +195,11 @@
   <div class="box warn">
     <b>2. 测试页里 <code>SCAN</code> 扫不到 0x28 怎么办？</b><br>
     按这个顺序查（<b>90% 是前两条</b>）：<br>
-    → ① <b>SCL/SDA 接反了</b>：SCL 必须接 H3 的 <code>T</code>（IO4），SDA 接 <code>A</code>（IO5）。
+    → ① <b>整板断电后核对接线</b>：<code>SCL→H3.5（T，GPIO4）</code>，<code>SDA→H3.6（R，GPIO5）</code>。
       接反的表现就是 <code>err I2C_NO_DEVICE tried=…</code><br>
     → ② <b>模组没上电</b>：先看丝印 <code>RADAR</code> 的红灯亮不亮；本固件在启动时把 IO14 拉高
-      给模组供电，红灯不亮说明供电脚接错了<br>
-    → ③ 线太长/接触不良：把线缩短、重插；仍不行再<b>并 2×4.7 kΩ 上拉到 3V3</b>（默认不需要）<br>
+      给模组供电。红灯只指示板上雷达电源轨，检查 H3.3 对 H3.4 是否为 3.3 V<br>
+    → ③ 线太长/接触不良：整板断电后缩短跳线、重插；若仍不行，可断电后将 H3.5、H3.6 各用一只 <b>4.7 kΩ 电阻上拉到 H3.3</b>（默认不需要）<br>
     → ④ 已经是 100 kHz 仍然失败：可以降到 50 kHz 重新构建（<code>APP_EDK60_EDX106_I2C_FREQ_HZ</code>）
   </div>
 
@@ -235,9 +235,9 @@
 
   <div class="box warn">
     <b>6. 能不能把 EDX106 和 EDV11P / EDV163 同时插上一起用？</b><br>
-    <b>不能同时用。</b>EDX106 这套用的是 <b>H3 的全部信号脚</b>（T=SCL、R=SDA、A=OUT），
-    而 EDV11P / EDV163 也是插 H3（UART 走 T/A）。两者<b>抢同一组排针</b>，
-    同时插会既抢总线又抢电源使能，表现为两边数据都乱、或 <code>i2c ok</code> 都过不去。<br>
+    <b>不能同时用。</b>EDX106 的 SCL、SDA 用 GPIO4、GPIO5，OUT 用 GPIO2。
+    EDV11P / EDV163 的 UART 也用 GPIO4、GPIO5。H3 和 H4 同号同网，分开接两排也会冲突，
+    可能导致串口数据异常或 <code>i2c ok</code> 都过不去。<br>
     → 一次只插一个模组；换模组时<b>先断电</b>再插拔，然后烧对应固件<br>
     → 另外：EDV151 走的是 H3 的 UART 版本固件，同样不能与本源共存 ——
       板上同一时间<b>只能有一套雷达固件 + 一个模组</b>

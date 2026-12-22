@@ -2791,7 +2791,7 @@ async function doScan() {
             (S.scan.lastFound === '0x28' ? '（EDX106 ✓）' : '（不是 EDX106）') +
             '，共 ' + S.scan.done + ' 个设备。'
           : 'SCAN 结果：<b>一个设备都没扫到</b>（found=' + S.scan.done +
-            '）。先查 V/G 供电，再查 SCL/SDA 是否接反（SCL→H3 T、SDA→H3 A），' +
+            '）。先查 H3.3 对 H3.4 的供电，再整板断电核对 SCL→H3.5（T，GPIO4）、SDA→H3.6（R，GPIO5）、OUT→H3.7（A，GPIO2），' +
             '最后才考虑降频到 50 kHz 或加 2×4.7 kΩ 外置上拉。')
       : '<b>SCAN 失败</b>：没有收到 scan done 回执。';
   }

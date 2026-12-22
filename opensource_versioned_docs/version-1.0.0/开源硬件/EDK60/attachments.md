@@ -3,15 +3,22 @@ title: "附件与资料"
 sidebar_position: 3
 ---
 
+import Edk60Schematic from '@site/src/components/Edk60Schematic';
+import QuickPinout from '@site/src/components/Edk60Pinout/QuickPinout';
+
 # EDK60 附件与资料
 
 > 本页汇总 EDK60 开发板的软硬件资料，持续更新。
 
 ## 原理图
 
+<Edk60Schematic />
+
 - **[SCH_EDK60_VA.pdf](./assets/SCH_EDK60_VA.pdf)** —— EDK60 原理图（VA 版本），PDF 格式
 
 ## 引脚图
+
+<QuickPinout />
 
 - [EDK60 引脚图（Pinout）](./pinout) · [打开交互版](pathname:///edk60/pinout/EDK60-Pinout.html)
 - 下载：<a href="/edk60/pinout/EDK60-Pinout.png" download>高清 PNG</a> · <a href="/edk60/pinout/EDK60-Pinout-A3.pdf" download>A3 打印版 PDF</a> · <a href="/edk60/pinout/EDK60-Pinout.svg" download>矢量图 SVG</a>

@@ -13,8 +13,15 @@ For EDK60_VA V1.0 (ESP32-C6-MINI-1) and Arduino board package v0.1.0. The poster
 
 ## Radar socket and buttons
 
-:::warning[Insert the radar module only in H3, the inner row]
-Disconnect USB-C and all external power before inserting or removing the module. Matching pin numbers on H3 and H4 are connected, but the rows run in opposite directions. Never insert the module in H4, the outer row. H3.2 (P) connects to GPIO1, not power. H3.3 (V) connects to `3.3V_RADAR` and H3.4 (G) to GND.
+:::warning[Radar module orientation: standard on H3, rotated on H4]
+Disconnect USB-C and all external power before inserting or removing the module. Matching pin numbers on H3 and H4 share the same net, but the two rows are numbered in opposite directions.
+
+- **H3 (inner row), standard orientation:** Align P, V, G, T, R and A with H3.2–H3.7 in that order. All existing examples and hardware tests use this installation.
+- **H4 (outer row), reverse orientation:** For this alternate mounting option, rotate the module 180° in the plane of the board from its H3 orientation. Align P, V, G, T, R and A with H4.2–H4.7 in that order. Each pin connects to the same net as on H3.
+
+In both orientations, P connects to GPIO1, **not power**. V connects to `3.3V_RADAR` and G to GND.
+
+**Do not rotate the module in H3 or move it straight across to H4 without rotating it.** Either mistake connects V to GPIO5 instead of `3.3V_RADAR` and T to GND, which can damage the hardware.
 :::
 
 - **RESET (SW1)** resets the board. The active-low `~RESET` signal on H5.3 connects to the module’s EN pin through D4 and R12, not directly.
